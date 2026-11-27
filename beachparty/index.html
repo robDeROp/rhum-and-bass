@@ -845,7 +845,7 @@ function energy(){
   if (r < 720) return .45 + .45 * (r - START) / (720 - START);   // 22:00 → 00:00 opbouwen
   return 1;
 }
-function curSet(r){ return SETS.find(s => r >= s.start && r < s.end) || (r >= END ? SETS[SETS.length-1] : undefined); }   // na 04:00: overtime, laatste DJ blijft
+function curSet(r){ return SETS.find(s => r >= s.start && r < s.end) || (r >= END && r < END + 180 ? SETS[SETS.length-1] : undefined); }   // max 3u overtime   // na 04:00: overtime, laatste DJ blijft
 function nextSet(r){ return SETS.find(s => s.start > r); }
 function countdownMode(){        // 0 = niets, 1 = laatste 5 min, 2 = laatste minuut
   const r = nowRel(now()), c = curSet(r), n = nextSet(r);
