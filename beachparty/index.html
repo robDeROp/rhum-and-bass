@@ -129,10 +129,15 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 /* ---------- LOGO ---------- */
 .bgtype{position:absolute;left:-300px;top:-160px;width:2600px;transform:rotate(-8deg);opacity:.13}
 .bgtype .mrow{font-size:260px;height:255px;color:transparent;-webkit-text-stroke:3px var(--cream)}
-#s-logo .bigw{position:absolute;left:0;right:0;top:170px;display:flex;justify-content:center}
-#s-logo .bigl{width:820px;filter:drop-shadow(0 0 60px rgba(0,0,0,.9))}
+#s-logo .bigw{position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center;z-index:2}
+#s-logo .bigl{width:700px;filter:drop-shadow(0 0 60px rgba(0,0,0,.9))}
 #s-logo.on .bigl{transform:scale(calc(1 + var(--beat) * .045 * var(--energy)))}
-#s-logo .cap{position:absolute;left:0;right:0;top:810px;text-align:center;font-size:96px;color:var(--neon);letter-spacing:8px}
+#s-logo .cap{position:absolute;left:0;right:0;top:720px;text-align:center;font-size:170px;color:var(--orange);letter-spacing:4px;z-index:2;text-shadow:0 10px 0 rgba(0,0,0,.45)}
+.burst{position:absolute;left:50%;top:50%;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;background:repeating-conic-gradient(rgba(255,216,74,.10) 0 7.5deg,transparent 7.5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 55%);mask-image:radial-gradient(circle,#000 8%,transparent 55%);animation:spin 60s linear infinite}
+.lpalm{position:absolute;width:700px;z-index:1;transform:rotate(calc(var(--r) + var(--beat) * 2deg));filter:brightness(.8)}
+.lpalm.l{left:-260px;top:-260px;--r:20deg}
+.lpalm.r{right:-260px;bottom:-280px;--r:200deg}
+.glow{position:absolute;left:50%;top:44%;width:1500px;height:900px;margin:-450px 0 0 -750px;background:radial-gradient(ellipse,rgba(255,138,42,.22),rgba(255,92,138,.08) 45%,transparent 70%)}
 /* ---------- HALFTONE ---------- */
 #ht{position:absolute;inset:0;width:1920px;height:1080px}
 #s-halftone .cap{position:absolute;left:0;right:0;top:800px;text-align:center;font-family:'Bebas Neue',Anton;font-size:84px;letter-spacing:22px;color:var(--neon)}
@@ -157,7 +162,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 /* ---------- COUNTDOWN ---------- */
 #s-countdown .stack{position:absolute;left:130px;width:1100px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
 #s-countdown .lbl{font-family:'Bebas Neue',Anton;font-size:64px;letter-spacing:6px;color:var(--neon)}
-#s-countdown .who{font-size:230px;white-space:nowrap;margin:20px 0 10px}
+#s-countdown .who{font-size:260px;white-space:nowrap;margin:20px 0 10px}
 #s-countdown .clock{font-size:280px;color:var(--neon);font-variant-numeric:tabular-nums;line-height:.85;display:flex;align-items:baseline;gap:40px}
 #s-countdown .clock small{font-family:'Bebas Neue',Anton;font-size:80px;color:var(--cream);letter-spacing:6px}
 #s-countdown.urgent .clock{animation:urg 1s steps(2) infinite}
@@ -214,8 +219,8 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 /* ---------- KRAB ---------- */
 .sand{position:absolute;left:0;right:0;bottom:0;height:300px;background:radial-gradient(rgba(255,138,42,.55) 30%,transparent 33%) 0 0/22px 22px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%)}
 .bgw2{position:absolute;left:-200px;right:-200px;top:150px;text-align:center;font-size:400px;white-space:nowrap;color:transparent;-webkit-text-stroke:3px rgba(255,244,214,.10)}
-.crab{position:absolute;left:50%;bottom:120px;width:860px;margin-left:-430px;z-index:3;transform:translateX(var(--sx,0px)) translateY(calc(var(--beat) * -26px)) rotate(var(--tilt,0deg));transform-origin:50% 90%}
-.crab.mini{width:300px;margin-left:-150px;bottom:90px;z-index:2;filter:brightness(.6) saturate(.8)}
+.crab{position:absolute;left:50%;bottom:110px;width:860px;margin-left:-430px;z-index:3;transform:translateX(var(--sx,0px)) translateY(calc(var(--beat) * -26px)) rotate(var(--tilt,0deg));transform-origin:50% 90%}
+.crab.mini{width:280px;margin-left:-140px;bottom:200px;z-index:2;filter:brightness(.6) saturate(.8)}
 .crab svg{display:block;width:100%;overflow:visible}
 .crab svg *{transform-box:view-box}
 .crab .clawL{transform-origin:180px 250px;transform:rotate(calc(var(--wave,0) * 1deg - var(--beat) * 10deg))}
@@ -226,8 +231,10 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 .crab .legsR{transform-origin:440px 320px;transform:rotate(calc(var(--step,0) * 7deg))}
 .crab .pupils{transform:translateX(var(--look,0px))}
 .crab .shadow{position:absolute;left:15%;right:15%;bottom:-20px;height:50px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(8px);transform:scaleX(calc(1 - var(--beat) * .15));z-index:-1}
+.dunes{position:absolute;left:0;bottom:0;width:1920px;height:480px;display:block}
 /* ---------- HAAI ---------- */
-.moon{position:absolute;right:220px;top:110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(rgba(255,244,214,.9) 34%,transparent 37%) 0 0/16px 16px;-webkit-mask-image:radial-gradient(circle,#000 60%,transparent 71%);mask-image:radial-gradient(circle,#000 60%,transparent 71%);opacity:.75}
+.moon{position:absolute;right:220px;top:110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(#FFD84A 36%,transparent 39%) 0 0/15px 15px;box-shadow:0 0 140px 30px rgba(255,138,42,.25);-webkit-mask-image:radial-gradient(circle,#000 60%,transparent 71%);mask-image:radial-gradient(circle,#000 60%,transparent 71%);opacity:.95}
+.moonglow{position:absolute;right:70px;top:-40px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,168,52,.28),rgba(255,92,138,.08) 45%,transparent 70%)}
 .shark{position:absolute;left:50%;bottom:230px;width:600px;margin-left:-300px;z-index:2;transform:translate(var(--sx,0px), var(--rise,0px)) rotate(var(--sway,0deg));transform-origin:50% 100%}
 .shark svg{display:block;width:100%;overflow:visible}
 .shark svg *{transform-box:view-box}
@@ -243,12 +250,12 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 .mrow span{display:inline-block;animation:mq var(--sp,22s) linear infinite}
 .mrow.rev span{animation-direction:reverse}
 .mrow.fill{color:var(--neon)}
-.mrow.out{color:transparent;-webkit-text-stroke:3px var(--cream)}
+.mrow.out{color:var(--orange)}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- HUD ---------- */
 #hud{position:absolute;left:0;right:0;bottom:0;height:130px;z-index:40;pointer-events:none}
-#clock{position:absolute;right:270px;bottom:46px;text-shadow:0 0 16px #000;font-family:Bebas,Anton;font-size:56px;letter-spacing:3px;display:flex;align-items:center;gap:16px}
+#clock{display:none !important;position:absolute;right:270px;bottom:46px;text-shadow:0 0 16px #000;font-family:Bebas,Anton;font-size:56px;letter-spacing:3px;display:flex;align-items:center;gap:16px}
 #clock em{font-style:normal;font-size:30px;background:var(--neon);color:var(--ink);padding:6px 10px 2px;display:none}
 #clock.test em{display:inline-block}
 #logo{position:absolute;right:70px;bottom:40px;width:170px;filter:drop-shadow(0 0 14px rgba(0,0,0,.9))}
@@ -319,7 +326,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 
   <!-- LOGO -->
   <section class="scene" id="s-logo">
-    <div class="bgtype" id="bgtype"></div>
+    <div class="burst"></div><img class="lpalm l" data-img="palm" alt=""><img class="lpalm r" data-img="palm" alt="">
     <div class="bigw slam"><img class="bigl" data-img="logo" alt=""></div>
     <div class="cap rise" style="--d:.4s">BEACH PARTY</div>
   </section>
@@ -357,7 +364,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
     <div class="stack">
       <div class="lbl rise" id="cd-lbl">NEXT UP</div>
       <div class="who slam" style="--d:.1s"><span id="cd-who" data-fit="1080">DJ MARS</span></div>
-      <div class="clock rise" style="--d:.3s"><small>OVER</small><span id="cd-time">04:59</span></div>
+      <div style="display:none"><span id="cd-time"></span></div>
     </div>
   </section>
 
@@ -440,7 +447,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 
   <!-- AFFICHE IN BEWEGING -->
   <section class="scene" id="s-affiche">
-    <div class="lay" style="--z:.2;--pd:16s;inset:0"><div class="bgw">BEACH PARTY</div></div>
+    <div class="lay" style="--z:.2;--pd:16s;inset:0"><div class="glow"></div></div>
     <div class="lay" style="--z:1.3;--pd:14s;left:-120px;top:-140px;width:760px"><div style="transform:rotate(-20deg)"><div class="slidel"><img class="aimg palm" data-img="palm" alt=""></div></div></div>
     <div class="lay" style="--z:1.1;--pd:15s;left:1300px;top:560px;width:760px"><div style="transform:rotate(160deg)"><div class="slider" style="--d:.15s"><img class="aimg palm" data-img="palm" alt=""></div></div></div>
     <div class="lay" style="--z:.9;--pd:13s;left:180px;top:520px;width:640px"><div style="transform:rotate(-6deg)"><div class="drop" style="--d:.3s"><div class="fl" style="--fd:5s"><img class="aimg g" data-img="flamingo" alt=""></div></div></div></div>
@@ -453,8 +460,35 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 
   <!-- KRAB -->
   <section class="scene" id="s-krab">
-    <div class="bgw2">BEACH PARTY</div>
-    <div class="sand"></div>
+    <div class="glow"></div>
+    <svg class="dunes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 480" preserveAspectRatio="none">
+<defs>
+<pattern id="sdA" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3" fill="#7A4316" opacity=".45"/></pattern>
+<pattern id="sdB" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#8C5420" opacity=".35"/></pattern>
+<linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123A55"/><stop offset="1" stop-color="#0B2236"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+<mask id="lowM"><rect width="1920" height="480" fill="url(#shade)"/></mask>
+</defs>
+<rect x="0" y="40" width="1920" height="200" fill="url(#seaG)"/>
+<path d="M0 60 Q120 48 240 60 T480 60 T720 60 T960 60 T1200 60 T1440 60 T1680 60 T1920 60" fill="none" stroke="#FFF4D6" stroke-opacity=".45" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+<path d="M0 110 Q200 96 400 110 T800 110 T1200 110 T1600 110 T2000 110" fill="none" stroke="#FFF4D6" stroke-opacity=".25" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/>
+<path d="M0 190 Q300 120 700 170 Q1100 220 1450 150 Q1720 100 1920 160 L1920 480 L0 480 Z" fill="#B9762F"/>
+<path d="M0 190 Q300 120 700 170 Q1100 220 1450 150 Q1720 100 1920 160 L1920 480 L0 480 Z" fill="url(#sdA)"/>
+<path d="M0 290 Q380 210 820 260 Q1250 310 1600 240 Q1800 205 1920 230 L1920 480 L0 480 Z" fill="#E6A955"/>
+<path d="M0 290 Q380 210 820 260 Q1250 310 1600 240 Q1800 205 1920 230 L1920 480 L0 480 Z" fill="url(#sdB)" mask="url(#lowM)"/>
+<path d="M120 300 Q380 245 640 268" fill="none" stroke="#FFE3A8" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(300 390) rotate(-12)" stroke="#5A1E0E" stroke-width="5" stroke-linejoin="round">
+<path d="M0 -46 L13 -14 L47 -14 L20 6 L30 40 L0 20 L-30 40 L-20 6 L-47 -14 L-13 -14 Z" fill="#FF7A4D"/>
+<circle cx="0" cy="-2" r="4" fill="#FFD0B0" stroke="none"/><circle cx="0" cy="-24" r="3" fill="#FFD0B0" stroke="none"/><circle cx="16" cy="0" r="3" fill="#FFD0B0" stroke="none"/><circle cx="-16" cy="0" r="3" fill="#FFD0B0" stroke="none"/>
+</g>
+<g transform="translate(1560 360) rotate(10)" stroke="#5A1E0E" stroke-width="5" stroke-linejoin="round">
+<path d="M0 30 Q-48 20 -50 -10 Q-30 -46 0 -48 Q30 -46 50 -10 Q48 20 0 30 Z" fill="#FFE6D0"/>
+<path d="M0 30 L0 -46 M0 30 L-28 -38 M0 30 L28 -38 M0 30 L-45 -16 M0 30 L45 -16" fill="none" stroke-width="4"/>
+<path d="M-14 30 L14 30 L10 42 L-10 42 Z" fill="#FFE6D0"/>
+</g>
+<g fill="#7A4316" opacity=".5"><ellipse cx="900" cy="420" rx="14" ry="6"/><ellipse cx="940" cy="440" rx="14" ry="6"/><ellipse cx="985" cy="418" rx="14" ry="6"/><ellipse cx="1025" cy="440" rx="14" ry="6"/></g>
+</svg>
+
     <div class="crab mini" id="crab-l" style="left:18%"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
 <defs>
 <pattern id="cd" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.4" fill="#8E1E0E" opacity=".55"/></pattern>
@@ -603,7 +637,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 
   <!-- HAAI -->
   <section class="scene" id="s-haai">
-    <div class="moon"></div>
+    <div class="moonglow"></div><div class="moon"></div>
     <div class="shark" id="shark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640">
 <defs>
 <pattern id="sd" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.4" fill="#1D3448" opacity=".5"/></pattern>
@@ -617,7 +651,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 <!-- body -->
 <path d="M300 120 Q450 125 470 330 Q480 520 430 660 L170 660 Q120 520 130 330 Q150 125 300 120 Z" fill="#7AA3C2"/>
 <!-- belly -->
-<path d="M300 330 Q400 330 420 430 Q430 560 400 660 L200 660 Q170 560 180 430 Q200 330 300 330 Z" fill="#F4EEDD"/>
+<path d="M300 405 Q398 408 420 480 Q432 570 400 660 L200 660 Q168 570 180 480 Q202 408 300 405 Z" fill="#F4EEDD"/>
 </g>
 <path d="M140 330 Q150 260 190 210 Q160 300 175 420 Z" fill="url(#sd)"/>
 <path d="M460 330 Q450 260 410 210 Q440 300 425 420 Z" fill="url(#sd)"/>
@@ -627,8 +661,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 <path d="M435 300 Q425 330 432 360"/><path d="M450 310 Q440 335 446 362"/>
 </g>
 <!-- mouth -->
-<path d="M215 330 Q300 400 385 330 Q300 365 215 330 Z" fill="#7A1D2E" stroke="#0D1B26" stroke-width="7" stroke-linejoin="round"/>
-<path d="M232 340 L244 356 L256 346 L268 362 L280 350 L292 366 L304 352 L316 366 L328 350 L340 362 L352 346 L364 356 L372 342" fill="#fff" stroke="#0D1B26" stroke-width="3" stroke-linejoin="round"/>
+<path d="M200 318 Q300 348 400 318 Q300 470 200 318 Z" fill="#4A0F1E" stroke="#0D1B26" stroke-width="7" stroke-linejoin="round"/><ellipse cx="300" cy="380" rx="46" ry="12" fill="#D9576E"/><g fill="#FFFDF6" stroke="#0D1B26" stroke-width="3.5" stroke-linejoin="round"><path d="M220.0 323.4 L231.4 349.9 L242.9 328.1 Z"/><path d="M242.9 328.1 L254.3 353.9 L265.7 331.2 Z"/><path d="M265.7 331.2 L277.1 356.2 L288.6 332.8 Z"/><path d="M288.6 332.8 L300.0 357.0 L311.4 332.8 Z"/><path d="M311.4 332.8 L322.9 356.2 L334.3 331.2 Z"/><path d="M334.3 331.2 L345.7 353.9 L357.1 328.1 Z"/><path d="M357.1 328.1 L368.6 349.9 L380.0 323.4 Z"/><path d="M244.0 367.2 L255.2 358.7 L266.4 382.4 Z"/><path d="M266.4 382.4 L277.6 370.2 L288.8 390.0 Z"/><path d="M288.8 390.0 L300.0 374.0 L311.2 390.0 Z"/><path d="M311.2 390.0 L322.4 370.2 L333.6 382.4 Z"/><path d="M333.6 382.4 L344.8 358.7 L356.0 367.2 Z"/></g><path d="M200 318 Q300 348 400 318 Q300 470 200 318 Z" fill="none" stroke="#0D1B26" stroke-width="7" stroke-linejoin="round"/>
 <!-- sunglasses -->
 <g class="shades" stroke="#0D1B26" stroke-width="7" stroke-linejoin="round">
 <path d="M170 230 L430 230" stroke-width="10"/>
@@ -668,8 +701,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
       <kbd>1–9</kbd><span>Spring naar scène</span>
       <kbd>N C</kbd><span>Nacho's · Countdown</span>
       <kbd>V</kbd><span>Vinyl</span>
-      <kbd>A O B</kbd><span>Affiche · Spiegelbal · Strandbal</span>
-      <kbd>G</kbd><span>Halftone-logo</span>
+      <kbd>A O</kbd><span>Affiche · Spiegelbal</span>
       <kbd>I L</kbd><span>DJ-intro · Last call</span>
       <kbd>← →</kbd><span>Vorige / volgende</span>
       <kbd>SPATIE</kbd><span>Pauze (blijf op scène)</span>
@@ -707,7 +739,7 @@ const FOOD  = [["Nacho's",'5'],['Chips','2']];
 // hoe lang elke scène blijft staan (seconden, wordt korter naarmate de avond drukker wordt)
 const DUR = {intro:7, lastcall:18, affiche:35, disco:38, vinyl:38, now:35, lineup:22, prijs:18, baco:15, nachos:15, marquee:28, logo:35, halftone:40, viz:45, krab:40, haai:38, bal:35, countdown:20};
 // kans dat een scène gekozen wordt: [rustig begin van de avond, piek]
-const WEIGHT = {krab:[1.5,1.5], haai:[1.2,1.4], bal:[1,1.3], viz:[1.2,1.6], affiche:[1.2,1.1], disco:[.9,1.3], vinyl:[1,1.2], lineup:[1.3,1.1], prijs:[.25,.12], baco:[.22,.15], nachos:[.22,.15], marquee:[1,1.1], logo:[1.1,1], halftone:[1,1.2]};
+const WEIGHT = {krab:[1.5,1.5], haai:[1.2,1.4], viz:[1.2,1.6], affiche:[1.2,1.1], disco:[.9,1.3], vinyl:[1,1.2], lineup:[1.3,1.1], prijs:[.25,.12], baco:[.22,.15], nachos:[.22,.15], marquee:[1,1.1], logo:[1.1,1],};
 // "reclame": komt max. 1 keer per 7 scènes
 const ADS = ['prijs','baco','nachos'];
 const BAR_CLOSE = '01:30';   // last call vanaf 20 min ervoor
@@ -754,11 +786,11 @@ $('#col-drank').insertAdjacentHTML('beforeend', DRANK.map((d,i)=>item(d[0],d[1],
 $('#lc-sub').textContent = 'DE BAR SLUIT OM ' + BAR_CLOSE;
 $('#col-food').insertAdjacentHTML('beforeend', FOOD.map((d,i)=>item(d[0],d[1],i+1)).join(''));
 $('#rows').innerHTML = SETS.map((s,i)=>`<div class="lu rise" style="--d:${.2+i*.1}s"><div class="card"><div class="tag">▶ NU</div><div class="ph"><img src="${IMG[pk(s)]||''}" alt=""></div></div><div class="tm">${s.a} – ${s.b}</div><div class="nm" data-fit="400">${s.name}</div></div>`).join('');
-const mqText = ' BEACH PARTY ● SPF 50 VERPLICHT ● JK ROESJ ● GEEN ZAND IN DE COCKTAILS ●'.repeat(2);
-$('#bgtype').innerHTML = [0,1,2,3,4,5].map(i=>`<div class="mrow ${i%2?'rev':''}" style="--sp:${40+i*6}s"><span>${(' BEACH PARTY ●').repeat(8)}</span></div>`).join('');
+const mqText = ' BEACH PARTY ● JK ROESJ ●'.repeat(3);
+const mqText2 = (' ' + LINEUP.map(l => l[2]).join(' ● ') + ' ●').repeat(2);
 $('#wall').innerHTML = Array.from({length:10},(_,i)=>`<div class="wcell" style="--r:${(i%2?1:-1)*(3+i%3)}deg"><img src="${IMG.speaker}" alt=""></div>`).join('');
 $('#bandtxt').innerHTML = (' BEACH PARTY ● JK ROESJ ●').repeat(8);
-$('#mq').innerHTML = [0,1,2,3,4,5].map(i=>`<div class="mrow ${i%2?'out rev':'fill'}" style="--sp:${18+i*3}s"><span>${mqText}${mqText}</span></div>`).join('');
+$('#mq').innerHTML = [0,1,2,3,4,5].map(i=>`<div class="mrow ${i%2?'out rev':'fill'}" style="--sp:${18+i*3}s"><span>${i%2 ? mqText2+mqText2 : mqText+mqText}</span></div>`).join('');
 
 /* ---- fit long names ---- */
 function fitText(el){
@@ -786,7 +818,7 @@ function updateLive(){
   if (cur){ const ie = $('#intro-name'); if (ie.textContent !== cur.name.toUpperCase()){ ie.textContent = cur.name.toUpperCase(); fitText(ie); }
     putPh($('#s-intro .ph'), cur); }
   document.querySelectorAll('#rows .lu .ph').forEach((p,i) => putPh(p, SETS[i]));
-  { const left = Math.max(0, Math.ceil((at(BAR_CLOSE) - r) * 60)); $('#lc-time').textContent = `${pad(Math.floor(left/60))}:${pad(left%60)}`; }
+  { const left = Math.max(0, Math.ceil((at(BAR_CLOSE) - r) * 60)); $('#lc-time').textContent = Math.max(1, Math.ceil(left/60)) + ' MIN'; }
   // countdown-scène
   const ns = nextSet(r);
   if (ns){
@@ -797,7 +829,7 @@ function updateLive(){
     const nk = pk(ns); $('#cd-card').classList.toggle('hide', !IMG[nk]);
     if (IMG[nk]) putPh($('#cd-card .ph'), ns);
     $('#cd-lbl').textContent = cur ? 'NEXT UP · ' + ns.a : 'EERSTE SET · ' + ns.a;
-    $('#s-countdown').classList.toggle('urgent', sec <= 60);
+    
   } else {
     $('#cd-lbl').textContent = 'LAATSTE PLAAT'; $('#cd-who').textContent = 'TOT DE VOLGENDE!';
     $('#cd-time').textContent = SETS[SETS.length-1].b; $('#cd-card').classList.add('hide');
@@ -1012,45 +1044,75 @@ function drawPalm(c, x, y, h, lean, sway, flip){
   c.drawImage(palmImg, -330, -330, 660, 660); c.filter = 'none';
   c.restore();
 }
+let PALMSIL = null;
+palmImg.onload = () => { const o = document.createElement('canvas'); o.width = o.height = 700; const g = o.getContext('2d');
+  g.drawImage(palmImg, 0, 0, 700, 700); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#060C16'; g.fillRect(0,0,700,700); PALMSIL = o; };
+function silPalm(c, bx, by, tx, ty, sway, size){
+  const x2 = tx + sway, cxp = (bx + x2)/2 + (bx < 960 ? -60 : 60), cyp = (by + ty)/2;
+  c.fillStyle = '#060C16';
+  c.beginPath(); c.moveTo(bx - 34, by); c.quadraticCurveTo(cxp - 22, cyp, x2 - 12, ty); c.lineTo(x2 + 12, ty); c.quadraticCurveTo(cxp + 22, cyp, bx + 34, by); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(255,138,42,.10)'; c.lineWidth = 3;
+  for (let k = 1; k < 12; k++){ const f = k/12, x = (1-f)*(1-f)*bx + 2*(1-f)*f*cxp + f*f*x2, y = (1-f)*(1-f)*by + 2*(1-f)*f*cyp + f*f*ty, w = 32 - 20*f;
+    c.beginPath(); c.moveTo(x - w, y + 6); c.lineTo(x + w, y - 6); c.stroke(); }
+  if (PALMSIL){ c.save(); c.translate(x2, ty); c.rotate(sway * .003); c.drawImage(PALMSIL, -size/2, -size/2, size, size); c.restore(); }
+}
+const STARS = Array.from({length: 90}, () => [Math.random()*1920, Math.random()*480, Math.random()*6.28, .8 + Math.random()*1.6]);
 function drawViz(t){
-  vzc.clearRect(0,0,1920,1080);
-  const e = ener(), c = vzc, HZ = 640;
+  const e = ener(), c = vzc, HZ = 700;
   for (let i=0;i<VB;i++){
     let v;
     if (mic){ const lo = Math.floor(Math.pow(i/VB,1.8)*mic.buf.length*.5)+1; v = mic.buf[lo]/255; }
     else v = beat * Math.exp(-i/14) * .9 + snare * Math.exp(-(((i-22)/8)**2)) * .5 + (.18 + .12*Math.sin(t*.003 + i*.9)) * (.6+e*.5);
     vbars[i] += (Math.min(1,v) - vbars[i]) * (v > vbars[i] ? .6 : .1);
   }
-  // zon van halftone-bolletjes, onderkant in retro-strepen
-  const R = 330 * (1 + beat*e*.02), cy0 = 560 + Math.sin(t*.0003)*12, S = 16;
-  const p1 = new Path2D(), p2 = new Path2D(), p3 = new Path2D();
-  for (let y = cy0 - R; y < HZ; y += S){
+  // lucht: donker boven, warm aan de horizon
+  const sky = c.createLinearGradient(0, 0, 0, HZ);
+  sky.addColorStop(0, '#0B1526'); sky.addColorStop(.55, '#1E1C3A'); sky.addColorStop(1, '#5A2A48');
+  c.fillStyle = sky; c.fillRect(0, 0, 1920, HZ);
+  const sea = c.createLinearGradient(0, HZ, 0, 1080);
+  sea.addColorStop(0, '#1A2443'); sea.addColorStop(1, '#070E1A');
+  c.fillStyle = sea; c.fillRect(0, HZ, 1920, 380);
+  const gl = c.createRadialGradient(960, HZ - 60, 40, 960, HZ - 60, 760);
+  gl.addColorStop(0, `rgba(255,150,60,${.35 + beat*e*.08})`); gl.addColorStop(.5, 'rgba(255,92,138,.10)'); gl.addColorStop(1, 'rgba(255,92,138,0)');
+  c.fillStyle = gl; c.fillRect(0, 0, 1920, 1080);
+  // sterren
+  const sp = new Path2D();
+  for (const [x,y,ph,r] of STARS){ const a = .5 + .5*Math.sin(t*.002 + ph); if (a < .25) continue; sp.moveTo(x + r*a, y); sp.arc(x, y, r*a, 0, 6.2832); }
+  c.fillStyle = 'rgba(255,244,214,.55)'; c.fill(sp);
+  // zon: bolletjes, onderste helft in retro-strepen die naar beneden schuiven
+  const R = 360 * (1 + beat*e*.015), cy0 = HZ - 70, S = 15;
+  const COLS = [[255,228,92],[255,196,64],[255,150,52],[255,106,64],[255,77,109]];
+  const paths = COLS.map(() => new Path2D());
+  for (let y = cy0 - R; y < HZ - 4; y += S){
     const dy = y - cy0, half = Math.sqrt(Math.max(0, R*R - dy*dy));
-    const f = (y - (cy0 - R)) / (2*R);
-    if (dy > 0 && (Math.floor((dy + t*.02) / 34) % 2 === 1) && dy > 40) continue;   // strepen
-    for (let x = 960 - half; x <= 960 + half; x += S){
-      const edge = 1 - Math.hypot(x-960, dy)/R;
-      const r = S*.5 * Math.min(1, .55 + edge*2.2);
-      const P = f < .45 ? p1 : f < .75 ? p2 : p3;
-      P.moveTo(x+r, y); P.arc(x, y, r, 0, 6.2832);
+    const f = (y - (cy0 - R)) / (R + 70);
+    if (dy > -R*.25){ const band = 60 - (dy + R*.25) * .09, ph = ((y - cy0 + t*.03) % band + band) % band; if (ph < (dy + R*.25) * .12 + 4) continue; }
+    const ci = Math.min(COLS.length - 1, Math.floor(f * COLS.length));
+    for (let x = 960 - half + ((y/S)%2)*S/2; x <= 960 + half; x += S){
+      const edge = 1 - Math.hypot(x-960, dy)/R, r = S*.52 * Math.min(1, .5 + edge*3);
+      paths[ci].moveTo(x+r, y); paths[ci].arc(x, y, r, 0, 6.2832);
     }
   }
-  c.fillStyle = '#FFD84A'; c.fill(p1); c.fillStyle = '#FFA834'; c.fill(p2); c.fillStyle = '#FF6A3A'; c.fill(p3);
-  // zee: weerspiegeling = equalizer
-  const rows = 22, rp = new Path2D(), rq = new Path2D();
+  paths.forEach((p,i) => { c.fillStyle = `rgb(${COLS[i]})`; c.fill(p); });
+  // weerspiegeling = equalizer
+  const rows = 20, rp = new Path2D(), rq = new Path2D();
   for (let k = 0; k < rows; k++){
-    const y = HZ + 14 + k * 19, b = vbars[(k*2) % VB], w = (60 + b * 520) * (1 - k/rows*.35);
-    const off = Math.sin(t*.002 + k*1.3) * 30;
+    const y = HZ + 16 + k * 19, b = vbars[(k*2) % VB], w = (70 + b * 470) * (1 - k/rows*.4);
+    const off = Math.sin(t*.002 + k*1.3) * 26;
     for (let x = 960 - w + off; x < 960 + w + off; x += 14){
-      const r = 3.2 * (1 - Math.abs(x - 960 - off)/w) + 1;
+      const r = 3.4 * (1 - Math.abs(x - 960 - off)/w) + .8;
       (k % 3 === 0 ? rq : rp).moveTo(x+r, y); (k % 3 === 0 ? rq : rp).arc(x, y, r, 0, 6.2832);
     }
   }
-  c.fillStyle = 'rgba(255,168,52,.85)'; c.fill(rp); c.fillStyle = 'rgba(255,244,214,.8)'; c.fill(rq);
-  c.fillStyle = 'rgba(255,244,214,.35)'; c.fillRect(0, HZ, 1920, 3);
-  // palmen links/rechts
-  const sw = Math.sin(t*.0012) * 18 + beat*e*10;
-  drawPalm(c, 190, 1080, 760, 170, sw, 1); drawPalm(c, 1760, 1080, 640, 150, -sw*.8, -1);
+  c.fillStyle = 'rgba(255,138,72,.9)'; c.fill(rp); c.fillStyle = 'rgba(255,216,74,.9)'; c.fill(rq);
+  c.fillStyle = 'rgba(255,168,52,.5)'; c.fillRect(0, HZ, 1920, 2);
+  // palm-silhouetten die het beeld omkaderen
+  const sw = Math.sin(t*.0011) * 14 + beat*e*8;
+  silPalm(c, 150, 1080, 330, 250, sw, 640);
+  silPalm(c, 1800, 1080, 1600, 340, -sw*.8, 560);
+  // strandje vooraan
+  c.fillStyle = '#060C16'; c.beginPath(); c.moveTo(0, 1080); c.lineTo(0, 990); c.quadraticCurveTo(300, 950, 560, 1080); c.fill();
+  c.beginPath(); c.moveTo(1920, 1080); c.lineTo(1920, 1000); c.quadraticCurveTo(1640, 960, 1420, 1080); c.fill();
 }
 /* ---- glitch ---- */
 let glitchUntil = 0;
@@ -1315,8 +1377,6 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   $('#start').classList.add('hide');
   if (k >= '1' && k <= '9'){ jump(SCENES[+k-1]); }
-  else if (k === 'b') jump('bal');
-  else if (k === 'g') jump('halftone');
   else if (k === 'a') jump('affiche');
   else if (k === 'o') jump('disco');
   else if (k === 'l') jump('lastcall');
