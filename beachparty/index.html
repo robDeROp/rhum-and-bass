@@ -701,7 +701,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
       <kbd>1–9</kbd><span>Spring naar scène</span>
       <kbd>N C</kbd><span>Nacho's · Countdown</span>
       <kbd>V</kbd><span>Vinyl</span>
-      <kbd>A O</kbd><span>Affiche · Spiegelbal</span>
+      <kbd>O</kbd><span>Spiegelbal</span>
       <kbd>I L</kbd><span>DJ-intro · Last call</span>
       <kbd>← →</kbd><span>Vorige / volgende</span>
       <kbd>SPATIE</kbd><span>Pauze (blijf op scène)</span>
@@ -739,7 +739,7 @@ const FOOD  = [["Nacho's",'5'],['Chips','2']];
 // hoe lang elke scène blijft staan (seconden, wordt korter naarmate de avond drukker wordt)
 const DUR = {intro:7, lastcall:18, affiche:35, disco:38, vinyl:38, now:35, lineup:22, prijs:18, baco:15, nachos:15, marquee:28, logo:35, halftone:40, viz:45, krab:40, haai:38, bal:35, countdown:20};
 // kans dat een scène gekozen wordt: [rustig begin van de avond, piek]
-const WEIGHT = {krab:[1.5,1.5], haai:[1.2,1.4], viz:[1.2,1.6], affiche:[1.2,1.1], disco:[.9,1.3], vinyl:[1,1.2], lineup:[1.3,1.1], prijs:[.25,.12], baco:[.22,.15], nachos:[.22,.15], marquee:[1,1.1], logo:[1.1,1],};
+const WEIGHT = {krab:[1.5,1.5], haai:[1.2,1.4], viz:[1.2,1.6], disco:[.9,1.3], vinyl:[1,1.2], lineup:[1.3,1.1], prijs:[.25,.12], baco:[.22,.15], nachos:[.22,.15], marquee:[1,1.1], logo:[1.1,1],};
 // "reclame": komt max. 1 keer per 7 scènes
 const ADS = ['prijs','baco','nachos'];
 const BAR_CLOSE = '01:30';   // last call vanaf 20 min ervoor
@@ -1378,7 +1378,6 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   $('#start').classList.add('hide');
   if (k >= '1' && k <= '9'){ jump(SCENES[+k-1]); }
-  else if (k === 'a') jump('affiche');
   else if (k === 'o') jump('disco');
   else if (k === 'l') jump('lastcall');
   else if (k === 'i') jump('intro');
