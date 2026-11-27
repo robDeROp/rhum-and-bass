@@ -743,6 +743,7 @@ const WEIGHT = {krab:[1.5,1.5], haai:[1.2,1.4], viz:[1.2,1.6], affiche:[1.2,1.1]
 // "reclame": komt max. 1 keer per 7 scènes
 const ADS = ['prijs','baco','nachos'];
 const BAR_CLOSE = '01:30';   // last call vanaf 20 min ervoor
+const PULSE = 0.45;         // hoe hard alles meepulst op de beat (0 = niet, 1 = vol)
 const DEFAULT_BPM = 124;     // feestmuziek; elke tel een kick
 /* =========================== */
 
@@ -941,8 +942,8 @@ let kickPeriod = 60000 / DEFAULT_BPM, phase0 = performance.now(), lastIdx = -1;
 let beat = 0, snare = 0, lastKick = 0, mic = null;
 let wallStep = 0;
 const WALLORDER = [0,1,2,3,4,9,8,7,6,5];
-function kick(t){ beat = 1; lastKick = t; if (current === 'wall'){ const cells = document.querySelectorAll('.wcell'); cells.forEach(c=>c.classList.remove('hot')); wallStep = (wallStep+1) % 10; cells[WALLORDER[wallStep]].classList.add('hot'); cells[WALLORDER[(wallStep+5)%10]].classList.add('hot'); } }
-function hitSnare(){ snare = 1; }
+function kick(t){ beat = PULSE; lastKick = t; if (current === 'wall'){ const cells = document.querySelectorAll('.wcell'); cells.forEach(c=>c.classList.remove('hot')); wallStep = (wallStep+1) % 10; cells[WALLORDER[wallStep]].classList.add('hot'); cells[WALLORDER[(wallStep+5)%10]].classList.add('hot'); } }
+function hitSnare(){ snare = PULSE; }
 
 async function toggleMic(){
   if (mic){ mic.stream.getTracks().forEach(t=>t.stop()); mic.ctx.close(); mic=null; toast('MICROFOON UIT · VASTE BEAT'); return; }
@@ -1349,7 +1350,7 @@ function loop(t){
     const half = kickPeriod/2, idx = Math.floor((t - phase0) / half);
     if (idx !== lastIdx){ lastIdx = idx; if (idx % 2 === 0) kick(t); else hitSnare(); }
   }
-  beat *= Math.exp(-dt/150); snare *= Math.exp(-dt/90);
+  beat *= Math.exp(-dt/200); snare *= Math.exp(-dt/120);
   root.style.setProperty('--beat', beat.toFixed(3));
   root.style.setProperty('--snare', snare.toFixed(3));
   if (['now','lineup','prijs','logo','countdown','nachos','baco','lastcall','intro','affiche','krab'].includes(current)) drawBg(t); else cx.clearRect(0,0,1920,1080);
