@@ -219,16 +219,16 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
 /* ---------- KRAB ---------- */
 .sand{position:absolute;left:0;right:0;bottom:0;height:300px;background:radial-gradient(rgba(255,138,42,.55) 30%,transparent 33%) 0 0/22px 22px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%)}
 .bgw2{position:absolute;left:-200px;right:-200px;top:150px;text-align:center;font-size:400px;white-space:nowrap;color:transparent;-webkit-text-stroke:3px rgba(255,244,214,.10)}
-.crab{position:absolute;left:50%;bottom:110px;width:860px;margin-left:-430px;z-index:3;transform:translateX(var(--sx,0px)) translateY(calc(var(--beat) * -26px)) rotate(var(--tilt,0deg));transform-origin:50% 90%}
+.crab{position:absolute;left:50%;bottom:110px;width:860px;margin-left:-430px;z-index:3;transform:translateX(var(--sx,0px)) translateY(calc(var(--beat) * -7px)) rotate(var(--tilt,0deg));transform-origin:50% 90%}
 .crab.mini{width:280px;margin-left:-140px;bottom:200px;z-index:2;filter:brightness(.6) saturate(.8)}
 .crab svg{display:block;width:100%;overflow:visible}
 .crab svg *{transform-box:view-box}
-.crab .clawL{transform-origin:180px 250px;transform:rotate(calc(var(--wave,0) * 1deg - var(--beat) * 10deg))}
-.crab .clawR{transform-origin:460px 250px;transform:rotate(calc(var(--wave,0) * 1deg + var(--beat) * 10deg))}
-.crab .pinL{transform-origin:105px 175px;transform:rotate(calc(var(--snare) * -28deg))}
-.crab .pinR{transform-origin:535px 175px;transform:rotate(calc(var(--snare) * 28deg))}
-.crab .legsL{transform-origin:200px 320px;transform:rotate(calc(var(--step,0) * 7deg))}
-.crab .legsR{transform-origin:440px 320px;transform:rotate(calc(var(--step,0) * 7deg))}
+.crab .clawL{transform-origin:180px 250px;transform:rotate(calc(var(--wave,0) * 1deg - var(--beat) * 3deg))}
+.crab .clawR{transform-origin:460px 250px;transform:rotate(calc(var(--wave,0) * 1deg + var(--beat) * 3deg))}
+.crab .pinL{transform-origin:105px 175px;transform:rotate(calc(var(--snare) * -14deg))}
+.crab .pinR{transform-origin:535px 175px;transform:rotate(calc(var(--snare) * 14deg))}
+.crab .legsL{transform-origin:200px 320px;transform:rotate(calc(var(--step,0) * 4deg))}
+.crab .legsR{transform-origin:440px 320px;transform:rotate(calc(var(--step,0) * 4deg))}
 .crab .pupils{transform:translateX(var(--look,0px))}
 .crab .shadow{position:absolute;left:15%;right:15%;bottom:-20px;height:50px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(8px);transform:scaleX(calc(1 - var(--beat) * .15));z-index:-1}
 .dunes{position:absolute;left:0;bottom:0;width:1920px;height:480px;display:block}
@@ -311,7 +311,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
     <div class="col" style="left:120px" id="col-drank"><h2 class="rise">DRANKEN</h2></div>
     <div class="col" style="left:1080px;width:700px" id="col-food"><h2 class="rise">SNACKS</h2></div>
     <div class="obj drop" style="left:1640px;top:40px;width:210px;--r:12deg;--d:.3s"><div class="fl"><img data-img="glass" style="--amt:.03" alt=""></div></div>
-    <div class="tip slam" style="--d:1.4s"><small>AANRADER VAN DE BAR</small>TEQUILA SUNRISE · €7</div>
+    
   </section>
 
   <!-- BACO -->
@@ -1279,10 +1279,10 @@ function tickKrab(t){
   const P = kickPeriod, ph = (t - phase0) / P;
   const set = (el, o) => {
     const q = ph + o;
-    el.style.setProperty('--sx', (Math.sin(q * Math.PI / 4) * (el.id === 'crab-main' ? 300 : 90)) + 'px');
-    el.style.setProperty('--tilt', (Math.sin(q * Math.PI) * 5) + 'deg');
-    el.style.setProperty('--step', Math.sin(q * Math.PI * 2).toFixed(3));
-    el.style.setProperty('--wave', (Math.sin(q * Math.PI / 2) * 18).toFixed(2));
+    el.style.setProperty('--sx', (Math.sin(q * Math.PI / 8) * (el.id === 'crab-main' ? 300 : 90)) + 'px');
+    el.style.setProperty('--tilt', (Math.sin(q * Math.PI / 2) * 2) + 'deg');
+    el.style.setProperty('--step', Math.sin(q * Math.PI).toFixed(3));
+    el.style.setProperty('--wave', (Math.sin(q * Math.PI / 4) * 10).toFixed(2));
     el.style.setProperty('--look', (Math.cos(q * Math.PI / 4) * 7).toFixed(2) + 'px');
   };
   set($('#crab-main'), 0); set($('#crab-l'), 2); set($('#crab-r'), 6);
