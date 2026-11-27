@@ -1,22 +1,22 @@
-# RHUM & BASS · visuals
+# JK Roesj · Visuals
 
-Fullscreen beamer-visuals voor RHUM & BASS in JK Roesj (Dilbeek).
+Fullscreen beamer-visuals per feestje. Elk feestje is één losse HTML-pagina (werkt ook offline).
 
-Alles zit in één bestand: `index.html` (lettertypes en beelden zitten erin). Werkt ook offline: dubbelklik en open in Chrome.
+| Feestje | URL |
+|---|---|
+| Beach Party | `/beachparty` |
+| Rhum & Bass | `/rhumandbass` |
 
-## Sneltoetsen
-- `1`–`9` scène: nu op de decks · line-up · prijslijst · BACO · marquee · logo · halftone-logo · glitch · visualizer
-- `W` speakermuur · `N` nacho's · `C` countdown naar volgende DJ
-- `←` `→` vorige/volgende · `spatie` pauze · `F` fullscreen
-- `M` microfoon (reageert op de bas) · `T` tap tempo
-- `D` demo-tijd door de nacht · `0` echte tijd · `H` hulp
+Nieuw feestje? Maak een nieuwe map met een `index.html` en zet een link op de startpagina.
 
-## Aanpassen
-Zoek in `index.html` naar `AANPASSEN`: line-up, prijzen, duur en kans per scène staan daar.
+## Sneltoetsen (alle feestjes)
+- `H` hulp · `F` fullscreen · `Spatie` pauze · `← →` vorige/volgende
+- `T` tap tempo · `M` microfoon · `D` demo-tijden · `[ ]` test-tijd ±15 min · `0` echte tijd
 
-De volgorde is willekeurig en vooral visuals; prijslijst, BACO, nacho's en line-up komen hooguit 1 keer per 7 scènes. Het wordt drukker naarmate de avond vordert. 5 minuten voor elke DJ-wissel komt de countdown vanzelf.
+## Beach Party
+- `1` Nu op de decks · `2` Line-up · `3` Drankkaart · `4` Cocktails · `5` Marquee · `6` Logo · `7` Krab · `8` Haai · `9` Zonsondergang
+- `B` Strandbal · `A` Affiche (palmen, flamingo, cocktails) · `O` Spiegelbal · `V` Vinyl · `G` Halftone-logo · `N` Nacho's · `C` Countdown · `I` DJ-intro · `L` Last call (bar sluit 01:30)
 
-## Nieuw
-- `A` Affiche in beweging · `O` Spiegelbal
-- `I` DJ-intro (komt automatisch bij elke DJ-wissel) · `L` Last call (komt automatisch 03:10–03:30)
-- Na 04:00 blijft alles gewoon draaien (overtime: Kikker B2B Catch blijft "on air").
+## Rhum & Bass
+- `1` Nu op de decks · `2` Line-up · `3` Prijslijst · `4` BACO · `5` Marquee · `6` Logo · `7` Halftone · `8` Glitch · `9` Visualizer
+- `V` Vinyl · `A` Affiche · `O` Spiegelbal · `N` Nacho's · `C` Countdown · `I` DJ-intro · `L` Last call
