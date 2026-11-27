@@ -681,6 +681,9 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
     <canvas class="fx" id="fx-bal" width="1920" height="1080"></canvas>
   </section>
 
+  <section class="scene" id="s-bar"><canvas class="fx" id="fx-bar" width="1920" height="1080"></canvas></section>
+  <section class="scene" id="s-maan"><canvas class="fx" id="fx-maan" width="1920" height="1080"></canvas></section>
+
   <!-- MARQUEE -->
   <section class="scene" id="s-marquee">
     <div class="wrap" id="mq"></div>
@@ -701,7 +704,7 @@ h1,.big,.lc,#s-now .name,#s-intro .nm,#s-countdown .who,.bigtitle{text-shadow:0 
       <kbd>1–9</kbd><span>Spring naar scène</span>
       <kbd>N C</kbd><span>Nacho's · Countdown</span>
       <kbd>V</kbd><span>Vinyl</span>
-      <kbd>O</kbd><span>Spiegelbal</span>
+      <kbd>O B Z</kbd><span>Spiegelbal · Strandbar · Maan</span>
       <kbd>I L</kbd><span>DJ-intro · Last call</span>
       <kbd>← →</kbd><span>Vorige / volgende</span>
       <kbd>SPATIE</kbd><span>Pauze (blijf op scène)</span>
@@ -737,9 +740,9 @@ const DRANK = [['Frisdrank','2'],['Stella','2'],['Zware bieren','4']];
 const COCKTAILS = [['Rum cola','7'],['Tequila Sunrise','7']];
 const FOOD  = [["Nacho's",'5'],['Chips','2']];
 // hoe lang elke scène blijft staan (seconden, wordt korter naarmate de avond drukker wordt)
-const DUR = {intro:7, lastcall:18, affiche:35, disco:38, vinyl:38, now:35, lineup:22, prijs:18, baco:15, nachos:15, marquee:28, logo:35, halftone:40, viz:45, krab:40, haai:38, bal:35, countdown:20};
+const DUR = {bar:40, maan:40, intro:7, lastcall:18, affiche:35, disco:38, vinyl:38, now:35, lineup:22, prijs:18, baco:15, nachos:15, marquee:28, logo:35, halftone:40, viz:45, krab:40, haai:38, bal:35, countdown:20};
 // kans dat een scène gekozen wordt: [rustig begin van de avond, piek]
-const WEIGHT = {krab:[1.5,1.5], haai:[1.2,1.4], viz:[1.2,1.6], disco:[.9,1.3], vinyl:[1,1.2], lineup:[1.3,1.1], prijs:[.25,.12], baco:[.22,.15], nachos:[.22,.15], marquee:[1,1.1], logo:[1.1,1],};
+const WEIGHT = {bar:[1.3,1.5], maan:[1.3,1.1], krab:[1.5,1.5], haai:[1.2,1.4], viz:[1.2,1.6], disco:[.9,1.3], vinyl:[1,1.2], lineup:[1.3,1.1], prijs:[.25,.12], baco:[.22,.15], nachos:[.22,.15], marquee:[1,1.1], logo:[1.1,1],};
 // "reclame": komt max. 1 keer per 7 scènes
 const ADS = ['prijs','baco','nachos'];
 const BAR_CLOSE = '01:30';   // last call vanaf 20 min ervoor
@@ -1131,7 +1134,7 @@ function tickGlitch(t){
 }
 /* ---- FX ---- */
 const FX = {};
-['rumglass','vinyl','disco','haai','bal'].forEach(k => FX[k] = $('#fx-'+k).getContext('2d'));
+['rumglass','vinyl','disco','haai','bal','bar','maan'].forEach(k => FX[k] = $('#fx-'+k).getContext('2d'));
 const CREAM = '#FFF4D6', NEON = '#FFD84A';
 const ener = () => +getComputedStyle(root).getPropertyValue('--energy') || .5;
 // 2. rum-glas (echte halftone-glas + bubbels + zonnestralen)
@@ -1341,6 +1344,150 @@ function drawBal(t){
   c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(-60, -70, 34, 18, -.7, 0, 6.2832); c.fill();
   c.restore();
 }
+// gedeelde avondlucht + zee
+function nightSky(c, t, HZ, warm){
+  const sky = c.createLinearGradient(0, 0, 0, HZ);
+  sky.addColorStop(0, '#0A1324'); sky.addColorStop(.6, '#18203D'); sky.addColorStop(1, warm);
+  c.fillStyle = sky; c.fillRect(0, 0, 1920, HZ);
+  const sea = c.createLinearGradient(0, HZ, 0, 1080);
+  sea.addColorStop(0, '#16223F'); sea.addColorStop(1, '#060C17');
+  c.fillStyle = sea; c.fillRect(0, HZ, 1920, 1080 - HZ);
+  const sp = new Path2D();
+  for (const [x,y,ph,r] of STARS){ if (y > HZ - 60) continue; const a = .5 + .5*Math.sin(t*.002 + ph); if (a < .25) continue; sp.moveTo(x + r*a, y); sp.arc(x, y, r*a, 0, 6.2832); }
+  c.fillStyle = 'rgba(255,244,214,.55)'; c.fill(sp);
+}
+function dotMoon(c, cx, cy, R, t, glowA){
+  const gl = c.createRadialGradient(cx, cy, R*.6, cx, cy, R*2.6);
+  gl.addColorStop(0, `rgba(255,216,140,${glowA})`); gl.addColorStop(1, 'rgba(255,216,140,0)');
+  c.fillStyle = gl; c.fillRect(cx - R*3, cy - R*3, R*6, R*6);
+  const S = Math.max(9, R/16), p = new Path2D(), q = new Path2D();
+  const craters = [[-.42,.18,.2],[.3,.38,.13],[.18,-.48,.1],[-.12,-.05,.08],[.52,-.05,.09]];
+  for (let y = cy - R; y <= cy + R; y += S) for (let x = cx - R + ((y/S|0)%2)*S/2; x <= cx + R; x += S){
+    const dx = (x-cx)/R, dy = (y-cy)/R, d = Math.hypot(dx, dy); if (d > 1) continue;
+    let shade = 1 - Math.max(0, (dx*.55 + dy*.35)) * .55;
+    let inC = false; for (const [ax,ay,ar] of craters) if (Math.hypot(dx-ax, dy-ay) < ar){ shade *= .62; inC = true; }
+    const r = S*.5 * Math.min(1, (1 - d) * 6) * shade;
+    if (r < .6) continue; (inC ? q : p).moveTo(x + r, y); (inC ? q : p).arc(x, y, r, 0, 6.2832);
+  }
+  c.fillStyle = '#FFE9B0'; c.fill(p); c.fillStyle = '#E8C77A'; c.fill(q);
+}
+function shimmer(c, t, HZ, cx, w0, col1, col2){
+  const rp = new Path2D(), rq = new Path2D();
+  for (let k = 0; k < 20; k++){
+    const y = HZ + 16 + k * 19, b = vbars[(k*2) % VB], w = (w0 + b * w0 * 2.2) * (1 - k/20*.4), off = Math.sin(t*.002 + k*1.3) * 22;
+    for (let x = cx - w + off; x < cx + w + off; x += 14){ const r = 3 * (1 - Math.abs(x - cx - off)/w) + .7; (k%3 ? rp : rq).moveTo(x+r, y); (k%3 ? rp : rq).arc(x, y, r, 0, 6.2832); }
+  }
+  c.fillStyle = col1; c.fill(rp); c.fillStyle = col2; c.fill(rq);
+}
+function updateBars(t){
+  const e = ener();
+  for (let i=0;i<VB;i++){
+    let v;
+    if (mic){ const lo = Math.floor(Math.pow(i/VB,1.8)*mic.buf.length*.5)+1; v = mic.buf[lo]/255; }
+    else v = beat * Math.exp(-i/14) * 1.6 + snare * Math.exp(-(((i-22)/8)**2)) * .9 + (.18 + .12*Math.sin(t*.003 + i*.9)) * (.6+e*.5);
+    vbars[i] += (Math.min(1,v) - vbars[i]) * (v > vbars[i] ? .6 : .1);
+  }
+}
+// 1. strandbar bij nacht
+const LANT = Array.from({length: 13}, (_, i) => ['#FFD84A','#FF8A2A','#FF5C8A','#FFF4D6'][i % 4]);
+function dancer(c, x, y, h, ph, armUp){
+  const bob = Math.abs(Math.sin(ph)) * h * .04, sway = Math.sin(ph) * .06;
+  c.save(); c.translate(x, y - bob); c.rotate(sway);
+  c.fillStyle = c.strokeStyle = '#05090F'; c.lineCap = 'round'; c.lineJoin = 'round';
+  // benen
+  c.lineWidth = h*.11;
+  c.beginPath(); c.moveTo(-h*.05, -h*.42); c.quadraticCurveTo(-h*.12, -h*.2, -h*.12 - Math.sin(ph)*h*.03, 0); c.stroke();
+  c.beginPath(); c.moveTo(h*.05, -h*.42); c.quadraticCurveTo(h*.12, -h*.2, h*.12 + Math.sin(ph)*h*.03, 0); c.stroke();
+  // romp: schouders breder dan heupen
+  c.beginPath(); c.moveTo(-h*.16, -h*.74); c.quadraticCurveTo(0, -h*.8, h*.16, -h*.74); c.lineTo(h*.1, -h*.4); c.lineTo(-h*.1, -h*.4); c.closePath(); c.fill();
+  // nek + hoofd
+  c.fillRect(-h*.035, -h*.82, h*.07, h*.08);
+  c.beginPath(); c.ellipse(0, -h*.9, h*.085, h*.1, 0, 0, 6.2832); c.fill();
+  // armen met elleboog
+  c.lineWidth = h*.075;
+  const arm = (sx, a1, a2) => { const ex = sx + Math.cos(a1)*h*.2, ey = -h*.72 + Math.sin(a1)*h*.2;
+    c.beginPath(); c.moveTo(sx, -h*.72); c.lineTo(ex, ey); c.lineTo(ex + Math.cos(a2)*h*.19, ey + Math.sin(a2)*h*.19); c.stroke(); };
+  const w = Math.sin(ph*2) * .25;
+  if (armUp){ arm(-h*.14, -2.3 + w, -1.8 + w); arm(h*.14, -.85 - w, -1.35 - w); }
+  else { arm(-h*.14, -2.6 + w, -1.2); arm(h*.14, -.3 - w, -1.9 - w); }
+  c.restore();
+}
+function drawBar(t){
+  const c = FX.bar, e = ener(), HZ = 660; updateBars(t);
+  nightSky(c, t, HZ, '#3A2550');
+  dotMoon(c, 960, 190, 110, t, .18);
+  shimmer(c, t, HZ, 960, 50, 'rgba(255,233,176,.55)', 'rgba(255,216,74,.8)');
+  c.fillStyle = 'rgba(255,233,176,.35)'; c.fillRect(0, HZ, 1920, 2);
+  // strand (silhouet)
+  c.fillStyle = '#070D18'; c.beginPath(); c.moveTo(0, 1080); c.lineTo(0, 800); c.quadraticCurveTo(700, 740, 1920, 780); c.lineTo(1920, 1080); c.fill();
+  // palm links
+  const sw = Math.sin(t*.0011) * 12 + beat*e*6;
+  silPalm(c, 210, 1080, 380, 300, sw, 600);
+  // strandbar rechts
+  const bx = 1380, by = 790;
+  c.fillStyle = '#05090F';
+  c.fillRect(bx - 250, by - 260, 22, 260); c.fillRect(bx + 228, by - 260, 22, 260);           // palen
+  c.fillRect(bx - 270, by - 120, 540, 120);                                                   // toog
+  c.fillRect(bx - 290, by - 132, 580, 16);
+  c.beginPath(); c.moveTo(bx - 340, by - 240); c.lineTo(bx, by - 420); c.lineTo(bx + 340, by - 240);   // rieten dak
+  for (let x = bx + 340; x >= bx - 340; x -= 20) c.lineTo(x, by - 240 + ((x/20)%2 ? 26 : 8));
+  c.closePath(); c.fill();
+  // licht achter de toog
+  const bl = c.createRadialGradient(bx, by - 190, 10, bx, by - 190, 260);
+  bl.addColorStop(0, `rgba(255,170,70,${.35 + beat*e*.1})`); bl.addColorStop(1, 'rgba(255,170,70,0)');
+  c.fillStyle = bl; c.fillRect(bx - 228, by - 232, 456, 100);
+  // krukjes
+  for (const k of [-180, -60, 60, 180]){ c.fillRect(bx + k - 4, by - 70, 8, 70); c.fillRect(bx + k - 26, by - 76, 52, 10); }
+  // lampionnetjes: snoer van palm naar dak, lichten om beurten op
+  const x0 = 470, y0 = 330, x1 = bx - 300, y1 = by - 255, N = LANT.length, step = Math.floor((t - phase0) / kickPeriod);
+  c.strokeStyle = '#05090F'; c.lineWidth = 3; c.beginPath();
+  const pt = f => [x0 + (x1 - x0)*f, y0 + (y1 - y0)*f + Math.sin(Math.PI*f) * 120];
+  for (let i = 0; i <= 40; i++){ const [x,y] = pt(i/40); i ? c.lineTo(x,y) : c.moveTo(x,y); } c.stroke();
+  for (let i = 0; i < N; i++){
+    const [x,y] = pt((i + .5)/N), on = (i % 4) === (step % 4), a = on ? .55 + beat*e*.4 : .18;
+    const g = c.createRadialGradient(x, y + 16, 2, x, y + 16, on ? 70 : 34);
+    g.addColorStop(0, LANT[i] + (on ? 'AA' : '55')); g.addColorStop(1, LANT[i] + '00');
+    c.fillStyle = g; c.fillRect(x - 70, y - 54, 140, 140);
+    c.fillStyle = LANT[i]; c.globalAlpha = .45 + a*.55; c.beginPath(); c.ellipse(x, y + 16, 11, 14, 0, 0, 6.2832); c.fill(); c.globalAlpha = 1;
+  }
+  // dansers
+  const ph = (t - phase0) / kickPeriod * Math.PI;
+  [[620, 900, 190, 0, true],[760, 930, 210, 1.3, false],[900, 895, 175, 2.1, true],[1040, 925, 200, .6, true],[480, 940, 205, 2.7, false]]
+    .forEach(([x,y,h,o,u]) => dancer(c, x, y, h, ph + o, u));
+}
+// 2. maan boven de golven
+const CLOUDS = [[300, 300, 1.0, .006],[1500, 220, .8, .004],[900, 470, 1.2, .005]];
+function cloud(c, x, y, s){
+  c.beginPath();
+  for (const [dx,dy,r] of [[-120,10,60],[-50,-20,80],[40,-30,90],[130,5,65],[0,25,70],[-150,30,40],[170,30,40]]) { c.moveTo(x + dx*s + r*s, y + dy*s); c.arc(x + dx*s, y + dy*s, r*s, 0, 6.2832); }
+  c.fill();
+}
+function drawMaan(t){
+  const c = FX.maan, e = ener(), HZ = 640; updateBars(t);
+  nightSky(c, t, HZ, '#24305A');
+  dotMoon(c, 960, 330, 230, t, .2 + beat*e*.05);
+  // wolken drijven traag voorbij
+  for (const [x0, y, s, v] of CLOUDS){
+    const x = ((x0 + t*v*10) % 2600) - 340;
+    c.fillStyle = 'rgba(255,233,176,.16)'; cloud(c, x, y - 5, s);
+    c.fillStyle = 'rgba(12,20,40,.94)'; cloud(c, x + 3, y + 4, s);
+  }
+  shimmer(c, t, HZ, 960, 80, 'rgba(255,233,176,.5)', 'rgba(255,216,74,.85)');
+  c.fillStyle = 'rgba(255,233,176,.35)'; c.fillRect(0, HZ, 1920, 2);
+  // golven rollen naar de kust: stippellijnen die dichterbij groter worden
+  const age = t - lastKick;
+  for (let k = 0; k < 9; k++){
+    const f = ((k + (t*.00012) % 1) / 9), y = HZ + 20 + f*f*400, amp = 4 + f*22, S = 8 + f*16, rr = 1.2 + f*3.6;
+    const crest = Math.max(0, 1 - Math.abs(f - (age/kickPeriod)*.35 % 1) * 6) * beat;
+    const p = new Path2D();
+    for (let x = -20; x < 1940; x += S){ const yy = y + Math.sin(x*.004 + t*.001 + k*2) * amp; p.moveTo(x + rr, yy); p.arc(x, yy, rr, 0, 6.2832); }
+    c.fillStyle = `rgba(255,244,214,${.15 + f*.35 + crest*.4})`; c.fill(p);
+  }
+  // kustlijn + palm rechts
+  c.fillStyle = '#05090F'; c.beginPath(); c.moveTo(1920, 1080); c.lineTo(1920, 930); c.quadraticCurveTo(1500, 900, 1180, 1080); c.fill();
+  c.beginPath(); c.moveTo(0, 1080); c.lineTo(0, 1010); c.quadraticCurveTo(220, 990, 420, 1080); c.fill();
+  silPalm(c, 1720, 1080, 1560, 420, Math.sin(t*.001) * 12, 560);
+}
 /* ---- main loop ---- */
 let prevT = performance.now();
 function loop(t){
@@ -1360,6 +1507,8 @@ function loop(t){
   if (current === 'disco') drawDisco(t, dt);
   if (current === 'viz') drawViz(t);
   if (current === 'krab') tickKrab(t);
+  if (current === 'bar') drawBar(t);
+  if (current === 'maan') drawMaan(t);
   if (current === 'haai') tickHaai(t);
   if (current === 'bal') drawBal(t);
   if (current === 'glitch') tickGlitch(t);
@@ -1383,6 +1532,8 @@ addEventListener('keydown', e => {
   else if (k === 'i') jump('intro');
   else if (k === 'v') jump('vinyl');
   else if (k === 'n') jump('nachos');
+  else if (k === 'b') jump('bar');
+  else if (k === 'z') jump('maan');
   else if (k === 'c') jump('countdown');
   else if (k === 'arrowright') step(1);
   else if (k === 'arrowleft') step(-1);
