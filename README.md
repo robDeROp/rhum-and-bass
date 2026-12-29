@@ -4,6 +4,7 @@ Fullscreen beamer-visuals per feestje. Elk feestje is één losse HTML-pagina (w
 
 | Feestje | URL |
 |---|---|
+| Nieuwjaar | `/nieuwjaar` |
 | Beach Party | `/beachparty` |
 | Rhum & Bass | `/rhumandbass` |
 
@@ -20,3 +21,8 @@ Nieuw feestje? Maak een nieuwe map met een `index.html` en zet een link op de st
 ## Rhum & Bass
 - `1` Nu op de decks · `2` Line-up · `3` Prijslijst · `4` BACO · `5` Marquee · `6` Logo · `7` Halftone · `8` Glitch · `9` Visualizer
 - `V` Vinyl · `A` Affiche · `O` Spiegelbal · `N` Nacho's · `C` Countdown · `I` DJ-intro · `L` Last call
+
+## Nieuwjaar
+- `1` Afteller · `2` Vuurwerk · `3` Wie laten we achter · `4` Waar zit de duif · `5` Kleuter-ranking · `6` Wie klinkt er mee
+- `D` test-tijden (23:50 · 23:59:30 · 23:59:50 · 00:00) · `0` echte tijd
+- Laatste 10 min: alleen de afteller. Laatste minuut: grote seconden. Om 00:00: 20 min feest-scherm, daarna "2027 is al … oud".
