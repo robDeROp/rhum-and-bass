@@ -33,7 +33,7 @@ canvas.fx{position:absolute;inset:0;width:1920px;height:1080px}
 #klok{width:100%;height:100%;overflow:visible}
 #s-aftel .txt{position:absolute;left:930px;right:90px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
 #s-aftel .big{font-size:250px;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:4px;margin:24px 0 36px;white-space:nowrap;transform:scale(calc(1 + var(--beat) * .015));transform-origin:0 50%}
-#s-aftel .big .u{font-size:.32em;color:var(--cream);margin:0 10px 0 -2px;letter-spacing:0}
+#s-aftel .big .u{text-transform:none;font-size:.32em;color:var(--cream);margin:0 10px 0 -2px;letter-spacing:0}
 #s-aftel .sub{font-size:60px;color:var(--cream);transition:opacity .6s;min-height:130px;line-height:1.1}
 /* laatste minuut */
 #s-final{text-align:center}
@@ -97,8 +97,8 @@ canvas.fx{position:absolute;inset:0;width:1920px;height:1080px}
 #s-duif .card .a{font-size:66px}
 #s-duif .cnt{position:absolute;left:124px;bottom:80px;font-family:Fredoka;font-weight:600;font-size:34px;letter-spacing:4px;color:rgba(255,244,214,.5)}
 /* ---------- KLEUTERS ---------- */
-#rank{position:absolute;left:120px;right:120px;top:300px;columns:2;column-gap:90px}
-.rk{display:flex;align-items:baseline;gap:22px;height:78px;break-inside:avoid;opacity:0}
+#rank{position:absolute;left:120px;right:120px;top:280px;columns:2;column-gap:90px}
+.rk{display:flex;align-items:baseline;gap:18px;height:66px;break-inside:avoid;opacity:0}
 .on .rk{animation:rise .7s var(--d) cubic-bezier(.16,1,.3,1) both}
 .rk .p{font-size:44px;width:56px;color:rgba(255,244,214,.45);text-align:right}
 .rk .nm{font-size:54px;white-space:nowrap}
@@ -185,7 +185,7 @@ canvas.fx{position:absolute;inset:0;width:1920px;height:1080px}
 #mq{position:absolute;left:-300px;right:-300px;top:-180px;bottom:-180px;transform:rotate(-9deg);display:flex;flex-direction:column;justify-content:center;gap:12px}
 .mrow{white-space:nowrap;font-size:190px;line-height:1;animation:mq var(--sp) linear infinite}
 .mrow.rev{animation-direction:reverse}
-.mrow.c1{color:var(--gold)}.mrow.c2{color:var(--cream)}.mrow.c3{color:var(--pink)}
+.mrow.c1{color:rgba(255,216,74,.72)}.mrow.c2{color:rgba(255,244,214,.62)}.mrow.c3{color:rgba(255,168,110,.55)}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 /* ---------- GROOT LOGO ---------- */
 .burst{position:absolute;left:50%;top:46%;width:2800px;height:2800px;margin:-1400px 0 0 -1400px;background:repeating-conic-gradient(rgba(255,216,74,.10) 0 7.5deg,transparent 7.5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 55%);mask-image:radial-gradient(circle,#000 8%,transparent 55%);animation:spin 70s linear infinite}
@@ -419,6 +419,7 @@ canvas.fx{position:absolute;inset:0;width:1920px;height:1080px}
   </section>
 
   <section class="scene" id="s-bal"><canvas id="cv-bal" width="1920" height="1080"></canvas></section>
+  <section class="scene" id="s-lp"><canvas id="cv-lp" width="1920" height="1080"></canvas></section>
 
   <section class="scene" id="s-open"><canvas id="cv-open" width="1920" height="1080"></canvas></section>
 
@@ -428,7 +429,7 @@ canvas.fx{position:absolute;inset:0;width:1920px;height:1080px}
   <div id="start"><h2 class="sh">NIEUWJAAR</h2><p>KLIK OM TE STARTEN IN FULLSCREEN</p><small>H = SNELTOETSEN</small></div>
   <div id="help">
     <b>Spatie</b> pauze · <b>← →</b> vorige / volgende<br>
-    <b>1</b> afteller · <b>2</b> vuurwerk · <b>3</b> achterlaten · <b>4</b> duif · <b>5</b> kleuters<br><b>6</b> dansvloer · <b>7</b> dansgroep · <b>8</b> disco-duif · <b>9</b> champagne · <b>O</b> openlucht · <b>S</b> reggae-schildpad<br><b>M</b> lichtkrant · <b>L</b> logo · <b>B</b> spiegelbal + LP<br>
+    <b>1</b> afteller · <b>2</b> vuurwerk · <b>3</b> achterlaten · <b>4</b> duif · <b>5</b> kleuters<br><b>6</b> dansvloer · <b>7</b> dansgroep · <b>8</b> disco-duif · <b>9</b> champagne · <b>O</b> openlucht · <b>S</b> reggae-schildpad<br><b>M</b> lichtkrant · <b>L</b> logo · <b>B</b> spiegelbal · <b>P</b> plaat<br>
     <b>D</b> test-tijden (23:50 · 23:59:30 · 23:59:50 · 00:00) · <b>0</b> echte tijd<br>
     <b>F</b> fullscreen · <b>H</b> deze hulp
   </div>
@@ -4837,6 +4838,9 @@ const ACHTER = [
   ['Mika Vermaanen','Arno. Komt toch niet op tijd opdagen voor het nieuwe jaar.','ARNO'],
   ['Yama Camara','Mijn heksjes zelf.','YAMA'],
   ['Kent Roch','Rob, omdat zijn bek veel te fel is.','ROB'],
+  ['Fran Mertens','Niemand.','NIEMAND','stay'],
+  ['Jelle Rimaux','Savio.','SAVIO'],
+  ['Thor Stalpaert','Rob.','ROB'],
 ];
 const DUIF = [
   ['Rob De Rop','In de kassa, zodat de inbreker een goochelaar lijkt volgende keer.'],
@@ -4854,12 +4858,19 @@ const DUIF = [
   ['Mika Vermaanen','In de geldkluis.'],
   ['Yama Camara','In de afvoer.'],
   ['Kent Roch','In Rob.'],
+  ['Fran Mertens','In de frigo.'],
+  ['Jelle Rimaux','Op Rob zijn hoofd.'],
+  ['Thor Stalpaert','In de vuilbak.'],
+  ['Emma Diané','In de muziekbox.'],
 ];
 // [naam, getoonde waarde, getal voor de som, extra]
 const KLEUTERS = [
   ['Sacul','∞',0,'er bestaan niet genoeg kleuters'],
+  ['Jelle','∞',0,''],
   ['Sem','ALLEMAAL',0,'als ze één voor één komen'],
+  ['Thor',150,150,''],
   ['Elliot',40,40,'makkelijk'],
+  ['Fran',32,32,''],
   ['Jurre',25,25,''],
   ['Fien',20,20,'na elkaar, uiteraard'],
   ['Jill',20,20,''],
@@ -4869,6 +4880,7 @@ const KLEUTERS = [
   ['Iljo','6 OF 7',6,''],
   ['Juno',6,6,''],
   ['Baptiste','3,4579',3.4579,'heel precies'],
+  ['Emma','EEN HALVE',.5,''],
 ];
 const VREDE = 'Gewetensbezwaarden: Mika (“geweld is nooit de oplossing”), Yama (“ik wil dat niet”) en Kent (“zwijg Rop de Rob”).';
 const GRAPJES = [
@@ -4906,14 +4918,17 @@ let beat = 0, lastKick = 0;
 const period = 60000 / BPM;
 
 // --- scènes ---
-const ROT = ['aftel','vloer','mq','pad','champ','bal','disco','logo','vuurwerk','dans','open','achter','aftel','mq','pad','vloer','bal','champ','vuurwerk','disco','logo','dans','duif','aftel','open','mq','pad','bal','vloer','champ','vuurwerk','dans','disco','kleuter'];
-const DUR = {mq:26, logo:24, bal:34, pad:34, vloer:35, dans:34, disco:30, champ:32, open:35, aftel:30, vuurwerk:22, achter:34, duif:32, kleuter:24, namen:26, sinds:25, boem:60};
+const OTHER = ['aftel','vloer','mq','champ','bal','logo','dans','open','achter','aftel','lp','vuurwerk','mq','vloer','champ','duif','aftel','dans','bal','open','lp','vuurwerk','logo','kleuter'];
+const ROT = OTHER.reduce((a, o, i) => a.concat(i % 2 ? ['disco', o] : ['pad', o]), []);
+const DUR = {mq:24, logo:22, bal:28, lp:28, pad:26, vloer:35, dans:34, disco:26, champ:32, open:35, aftel:30, vuurwerk:22, achter:34, duif:32, kleuter:24, namen:26, sinds:25, boem:60};
 let cur = null, ri = -1, timer = null, paused = false, manual = false;
 function show(name){
   if (name === 'vuurwerk') name = '_fw';
   document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
   cur = name;
   if (name === 'champ') runChamp();
+  if (name === 'pad' && TUR) TUR.move = padMv++ % 4;
+  if (name === 'disco' && D3P) D3P.move = discoMv++ % 4;
   if (name === 'achter') runAchter(); if (name === 'duif') runDuif(); if (name === 'kleuter') runKleuter();
 }
 function phaseNow(){
@@ -4952,13 +4967,13 @@ let gi = 0, gT = 0;
 function updAftel(t){
   const l = Math.max(0, left()), s = Math.ceil(l/1000);
   const h = Math.floor(s/3600), m = Math.floor(s%3600/60), sec = s%60;
-  $('#cd').innerHTML = h > 0 ? `${h}<span class="u">U</span>${pad(m)}<span class="u">M</span>${pad(sec)}` : `${pad(m)}<span class="u">:</span>${pad(sec)}`;
+  $('#cd').innerHTML = h > 0 ? `${h}<span class="u">u</span>${pad(m)}<span class="u">m</span>${pad(sec)}` : `${pad(m)}<span class="u">:</span>${pad(sec)}`;
   if (t - gT > 7000 || !gT){ gT = t; const el = $('#cd-sub'); el.style.opacity = 0; setTimeout(() => { el.textContent = GRAPJES[gi++ % GRAPJES.length]; el.style.opacity = 1; }, 600); }
   // mini-afteller linksonder: afgerond uren, dan minuten, laatste half uur mm:ss
   { const ms = left(), mini = $('#mini');
-    mini.classList.toggle('hide', ms <= 0 || ['aftel','final','boem'].includes(cur));
+    mini.classList.toggle('hide', ms <= 0 || ['aftel','final','boem','kleuter'].includes(cur));
     if (ms > 0){ const min = ms / 60000; let v;
-      if (min >= 60) v = Math.max(1, Math.round(min / 60)) + 'U';
+      if (min >= 60){ const h = Math.max(1, Math.round(min / 60)); v = h + (h === 1 ? ' UUR' : ' UUR'); }
       else if (min >= 30) v = Math.ceil(min) + ' MIN';
       else { const ss = Math.ceil(ms / 1000); v = pad(Math.floor(ss/60)) + ':' + pad(ss % 60); }
       if ($('#mini-v').textContent !== v) $('#mini-v').textContent = v; } }
@@ -4974,6 +4989,17 @@ function updAftel(t){
 
 // --- achterlaten ---
 let achterT = null;
+// geschudde stapel: elke tekst één keer voor er herhaald wordt, nooit twee keer dezelfde label na elkaar
+function deck(arr, key = x => x){
+  let q = [], last = null;
+  return () => {
+    if (!q.length){ q = arr.slice().sort(() => Math.random() - .5); }
+    let k = q.findIndex(x => key(x) !== last); if (k < 0) k = 0;
+    const it = q.splice(k, 1)[0]; last = key(it); return it;
+  };
+}
+const nextAchter = deck(ACHTER, x => x[2]), nextDuif = deck(DUIF, x => x[0]);
+let duifN = 0;
 function runAchter(){
   const card = $('#achter-card'), man = $('#man'), door = $('#door'), bye = $('#bye');
   let i = Math.floor(Math.random()*ACHTER.length);
@@ -4981,25 +5007,25 @@ function runAchter(){
   const at = (ms, f) => T.push(setTimeout(() => { if (cur === 'achter') f(); }, ms));
   const pos = (x, dur) => { man.style.transition = `transform ${dur}s linear, opacity .5s`; man.style.transform = `translateX(${x}px)`; };
   const step = () => {
-    const [w, a, who, mode] = ACHTER[i++ % ACHTER.length];
+    const [w, a, who, mode] = nextAchter();
     card.classList.add('out'); bye.classList.remove('on');
     man.className = 'gone'; pos(900, 0);
-    at(500, () => { card.querySelector('.a').textContent = '“' + a + '”'; card.querySelector('.w').textContent = '— ' + w; card.classList.remove('out');
-      $('#man-tag').textContent = who; man.className = 'walk'; pos(1240, 2); });
-    at(2500, () => { man.className = mode === 'stay' ? 'nee' : 'wave'; });
+    at(400, () => { card.querySelector('.a').textContent = '“' + a + '”'; card.querySelector('.w').textContent = '— ' + w; card.classList.remove('out');
+      $('#man-tag').textContent = who; man.className = 'walk'; pos(1240, 1.6); });
+    at(2100, () => { man.className = mode === 'stay' ? 'nee' : 'wave'; });
     if (mode === 'stay'){
       at(3200, () => { bye.textContent = 'IEDEREEN MEE!'; bye.classList.add('on'); });
-      at(5000, () => { man.className = 'walk'; pos(900, 2); });
+      at(4300, () => { man.className = 'walk'; pos(900, 1.6); });
     } else {
-      at(3000, () => { bye.textContent = 'DAAG ' + who + '!'; bye.classList.add('on'); });
-      at(4600, () => { bye.classList.remove('on'); man.className = 'walk'; pos(1590, 1.8); });
-      at(5600, () => door.classList.add('open'));
-      at(6400, () => { man.className = 'gone'; });
-      at(7000, () => door.classList.remove('open'));
+      at(2800, () => { bye.textContent = 'DAAG ' + who + '!'; bye.classList.add('on'); });
+      at(3900, () => { bye.classList.remove('on'); man.className = 'walk'; pos(1590, 1.5); });
+      at(4700, () => door.classList.add('open'));
+      at(5400, () => { man.className = 'gone'; });
+      at(5900, () => door.classList.remove('open'));
     }
   };
   (runAchter.T || []).forEach(clearTimeout); runAchter.T = T;
-  clearInterval(runAchter.iv); step(); runAchter.iv = setInterval(() => cur === 'achter' ? step() : clearInterval(runAchter.iv), 8000);
+  clearInterval(runAchter.iv); step(); runAchter.iv = setInterval(() => cur === 'achter' ? step() : clearInterval(runAchter.iv), 6400);
 }
 // --- duif ---
 let duifT = null;
@@ -5063,17 +5089,28 @@ function initDuif3D(sel = '#duif3d', party = false){
   if (party){ cam.position.set(0, 2.4, 8.2); cam.lookAt(0, 1.5, 0); }
   let flapT = -1e9, spinFrom = 0, spinT = -1e9;
   return {
+    move: 0,
     flap(t){ flapT = t; spinT = t; spinFrom = root.rotation.y; },
     render(t){
       if (party){
         const n = Math.floor((t - lastKick)/period), bp = ((t - lastKick) % period) / period, kc = Math.floor(t/period);
         const pump = Math.pow(.5 + .5*Math.cos(bp * 6.2832), 2);
-        head.position.z = .85 + pump * .4; head.rotation.x = -pump * .25; head.rotation.z = Math.sin(t / period * Math.PI) * .12;
-        body.position.y = pump * .12; body.rotation.z = Math.sin(t / period * Math.PI) * .12;
+        const tt = t / period, sn = Math.sin(tt * Math.PI), mv = this.move || 0;
+        head.position.z = .85 + pump * .4; head.rotation.x = -pump * .25; head.rotation.z = sn * .12;
+        body.position.y = pump * .12; body.rotation.z = sn * .12; root.position.x = 0;
         wings.forEach(([wg, sx]) => wg.rotation.z = sx * (.15 + pump * .9));
-        legs.forEach(([l, sx]) => l.rotation.x = Math.sin(t / period * Math.PI + (sx > 0 ? Math.PI : 0)) * .35);
+        legs.forEach(([l, sx]) => l.rotation.x = Math.sin(tt * Math.PI + (sx > 0 ? Math.PI : 0)) * .35);
         root.rotation.y = Math.sin(t * .0006) * .9;
         root.position.y = pump * .15;
+        if (mv === 1){            // kippendans: vleugels wild
+          wings.forEach(([wg, sx]) => wg.rotation.z = sx * (.3 + (.5 + .5*Math.sin(tt * Math.PI * 2)) * 1.3));
+          root.rotation.y = Math.sin(t * .0004) * .4; body.rotation.z = sn * .2;
+        } else if (mv === 2){     // pirouette met sprongetjes
+          root.rotation.y = tt * Math.PI / 4; root.position.y = Math.abs(Math.sin(tt * Math.PI / 2)) * .5;
+        } else if (mv === 3){     // moonwalk heen en weer
+          root.position.x = Math.sin(tt * Math.PI / 8) * 1.6; root.rotation.y = Math.cos(tt * Math.PI / 8) > 0 ? -1.2 : 1.2;
+          legs.forEach(([l, sx]) => l.rotation.x = Math.sin(tt * Math.PI * 2 + (sx > 0 ? Math.PI : 0)) * .5);
+        }
         const sw = .5 + .5*Math.sin(t / period * Math.PI / 2); pl[0].intensity = 10 + 30*sw; pl[1].intensity = 10 + 30*(1 - sw);
         rim.color.setHSL((t * .00012) % 1, .8, .6);
         r.render(scene, cam); return;
@@ -5100,10 +5137,10 @@ function runDuif(){
   const card = $('#duif-card'); let i = Math.floor(Math.random()*DUIF.length);
   const step = () => {
     card.classList.add('out'); if (D3) D3.flap(performance.now());
-    setTimeout(() => { const [w,a] = DUIF[i++ % DUIF.length]; card.querySelector('.a').textContent = a; card.querySelector('.w').textContent = '— ' + w;
-      $('#duif-cnt').textContent = `VERSTOPPLEK ${((i-1) % DUIF.length) + 1} VAN ${DUIF.length}`; card.classList.remove('out'); }, 700);
+    setTimeout(() => { const [w,a] = nextDuif(); card.querySelector('.a').textContent = a; card.querySelector('.w').textContent = '— ' + w;
+      $('#duif-cnt').textContent = `VERSTOPPLEK ${(duifN++ % DUIF.length) + 1} VAN ${DUIF.length}`; card.classList.remove('out'); }, 600);
   };
-  clearInterval(runDuif.iv); setTimeout(step, 300); runDuif.iv = setInterval(() => cur === 'duif' ? step() : clearInterval(runDuif.iv), 6500);
+  clearInterval(runDuif.iv); setTimeout(step, 300); runDuif.iv = setInterval(() => cur === 'duif' ? step() : clearInterval(runDuif.iv), 4600);
 }
 // ================= FEESTSCHERMEN =================
 const bph = t => ((t - lastKick) % period) / period;          // 0..1 binnen de tel
@@ -5194,10 +5231,10 @@ function tickDans(t){
   });
 }
 // --- 3. disco-duif ---
-let D3P = null;
+let D3P = null, discoMv = 0;
 function tickDisco(t){
   if (!D3P) D3P = initDuif3D('#disco3d', true);
-  if (D3P) D3P.render(t);
+  if (D3P){ if (D3P.move === undefined) D3P.move = 0; D3P.render(t); }
   ['#bm1','#bm2','#bm3'].forEach((id, i) => $(id).style.transform = `rotate(${Math.sin(t*.0008 + i*2.1) * 38}deg)`);
 }
 // --- reggae-schildpad (3D) ---
@@ -5274,16 +5311,26 @@ function initTurtle3D(){
     body.position.y = off * .14; body.rotation.z = side * .06;
     neck.rotation.x = -off * .12; head.rotation.z = side * .2; head.rotation.y = side * .15;
     legs.forEach(([l, sx, sz]) => { l.rotation.x = Math.sin(tt * Math.PI + (sx*sz > 0 ? 0 : Math.PI)) * .3; l.position.y = .45 + Math.max(0, Math.sin(tt * Math.PI + (sx*sz > 0 ? 0 : Math.PI))) * .08; });
-    root.rotation.y = Math.sin(t * .00035) * .35;
+    root.rotation.y = Math.sin(t * .00035) * .35; root.position.x = 0; root.position.y = 0;
+    const mv = this.move || 0;
+    if (mv === 1){            // rondje draaien
+      root.rotation.y = tt * Math.PI / 6;
+    } else if (mv === 2){     // headbangen op de tel
+      const nod = Math.pow(.5 + .5*Math.cos((tt % 1) * Math.PI * 2), 2);
+      neck.rotation.x = -nod * .35; head.rotation.x = nod * .25; head.rotation.z = side * .08; body.position.y = nod * .1;
+    } else if (mv === 3){     // zijwaarts schuifelen
+      root.position.x = Math.sin(tt * Math.PI / 8) * 1.8; body.rotation.z = Math.cos(tt * Math.PI / 8) * .12;
+      root.rotation.y = Math.cos(tt * Math.PI / 8) * .5;
+    }
     sway += (head.rotation.z - sway) * (1 - Math.exp(-dt/220));
     dreads.forEach(([d, segs, i]) => { const lag = sway - head.rotation.z; segs.forEach((sg, k) => { sg.rotation.z = lag * (1.2 + k*.5) + Math.sin(t*.003 + i) * .04; sg.rotation.x = -.15 - off * .12 * (k + 1); }); });
     pls.forEach((p, i) => p.intensity = 8 + 22 * (.5 + .5*Math.sin(tt * Math.PI / 2 + i * 2.1)));
     r.render(scene, cam);
-  } };
+  }, move: 0 };
 }
-let TUR = null;
+let TUR = null, padMv = 0;
 function tickPad(t){
-  if (!TUR) TUR = initTurtle3D(); if (TUR) TUR.render(t);
+  if (!TUR){ TUR = initTurtle3D(); if (TUR) TUR.move = padMv++ % 4; } if (TUR) TUR.render(t);
   ['#rb1','#rb2','#rb3'].forEach((id, i) => $(id).style.transform = `rotate(${Math.sin(t*.0006 + i*2) * 18 + (i - 1) * 12}deg)`);
 }
 // --- lichtkrant ---
@@ -5294,16 +5341,17 @@ function tickPad(t){
 })();
 // --- spiegelbal + LP ---
 const SPOTS2 = Array.from({length: 70}, () => ({a: Math.random()*6.28, el: Math.random()*1.4 - .2, c: ['#FFD84A','#FF5C8A','#4FC3C9','#FFF4D6'][Math.random()*4|0], r: 8 + Math.random()*14}));
-function drawBal(t){
-  const c = $('#cv-bal').getContext('2d'); c.clearRect(0,0,1920,1080);
+function drawBal(t, mode = 'bal'){
+  const c = $(mode === 'bal' ? '#cv-bal' : '#cv-lp').getContext('2d'); c.clearRect(0,0,1920,1080);
   const tt = t / period, e = .5 + .5*Math.cos(bph(t) * 6.2832);
   // lichtvlekjes over de muren
   c.save(); c.globalCompositeOperation = 'lighter';
   for (const s of SPOTS2){ const a = s.a + t*.00025, x = ((Math.sin(a)*.5 + .5) * 2400 - 240), y = 60 + s.el * 700 + Math.cos(a*1.3) * 60;
     c.globalAlpha = .35 + .2*e; c.fillStyle = s.c; c.beginPath(); c.ellipse(x, y, s.r*1.4, s.r, a, 0, 6.2832); c.fill(); }
   c.restore(); c.globalAlpha = 1;
+  if (mode === 'bal'){
   // spiegelbal
-  const bx = 640, by = 430, R = 300, rot = t * .0004;
+  const bx = 960, by = 470, R = 400, rot = t * .0004;
   c.strokeStyle = 'rgba(255,244,214,.5)'; c.lineWidth = 4; c.beginPath(); c.moveTo(bx, 0); c.lineTo(bx, by - R); c.stroke();
   const gl = c.createRadialGradient(bx, by, R*.8, bx, by, R*1.7); gl.addColorStop(0, 'rgba(255,244,214,.14)'); gl.addColorStop(1, 'rgba(255,244,214,0)'); c.fillStyle = gl; c.fillRect(bx - R*2, by - R*2, R*4, R*4);
   c.fillStyle = '#1C2140'; c.beginPath(); c.arc(bx, by, R, 0, 6.2832); c.fill();
@@ -5322,18 +5370,19 @@ function drawBal(t){
     }
   }
   c.strokeStyle = 'rgba(255,244,214,.3)'; c.lineWidth = 4; c.beginPath(); c.arc(bx, by, R, 0, 6.2832); c.stroke();
+  } else {
   // LP
-  const vx = 1360, vy = 560, VR = 330, spin = t * .0035;
+  const vx = 900, vy = 560, VR = 430, spin = t * .0035;
   c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.ellipse(vx + 20, vy + 30, VR, VR, 0, 0, 6.2832); c.fill();
   c.fillStyle = '#0E0F16'; c.beginPath(); c.arc(vx, vy, VR, 0, 6.2832); c.fill();
   c.strokeStyle = 'rgba(255,244,214,.07)'; c.lineWidth = 2;
-  for (let r = 140; r < VR - 10; r += 9){ c.beginPath(); c.arc(vx, vy, r, 0, 6.2832); c.stroke(); }
+  for (let r = 170; r < VR - 10; r += 9){ c.beginPath(); c.arc(vx, vy, r, 0, 6.2832); c.stroke(); }
   c.save(); c.translate(vx, vy); c.rotate(spin);
   for (const [a0, col] of [[0,'rgba(255,244,214,.16)'],[Math.PI,'rgba(255,244,214,.10)']]){
     c.fillStyle = col; c.beginPath(); c.moveTo(0,0); c.arc(0, 0, VR - 8, a0 - .25, a0 + .25); c.closePath(); c.fill(); }
-  c.fillStyle = '#FF5C8A'; c.beginPath(); c.arc(0, 0, 120, 0, 6.2832); c.fill();
-  c.fillStyle = '#FFD84A'; c.font = '54px Chewy'; c.textAlign = 'center'; c.fillText('JK ROESJ', 0, -10);
-  c.fillStyle = '#FFF4D6'; c.font = '46px Chewy'; c.fillText(String(YEAR), 0, 52);
+  c.fillStyle = '#FF5C8A'; c.beginPath(); c.arc(0, 0, 150, 0, 6.2832); c.fill();
+  c.fillStyle = '#FFD84A'; c.font = '68px Chewy'; c.textAlign = 'center'; c.fillText('JK ROESJ', 0, -10);
+  c.fillStyle = '#FFF4D6'; c.font = '58px Chewy'; c.fillText(String(YEAR), 0, 66);
   c.fillStyle = '#0E0F16'; c.beginPath(); c.arc(0, 0, 12, 0, 6.2832); c.fill();
   c.restore();
   c.strokeStyle = 'rgba(255,244,214,.25)'; c.lineWidth = 4; c.beginPath(); c.arc(vx, vy, VR, 0, 6.2832); c.stroke();
@@ -5344,6 +5393,7 @@ function drawBal(t){
   c.fillStyle = '#C9CCD8'; c.strokeStyle = '#1A1830'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 34, 0, 6.2832); c.fill(); c.stroke();
   c.fillStyle = '#FFD84A'; c.beginPath(); c.roundRect(-44, 320, 50, 60, 10); c.fill(); c.stroke();
   c.restore();
+  }
 }
 // --- 4. champagne ---
 const sch = () => $('#schuim').getContext('2d'); const foam = [];
@@ -5495,14 +5545,14 @@ function loop(t){
   if (t - lastKick >= period){ lastKick = t - ((t - lastKick) % period); beat = PULSE; }
   beat *= Math.exp(-dt/220); root.style.setProperty('--beat', beat.toFixed(3));
   watchPhase(); updAftel(t); drawBg(t); if (cur === 'aftel') updKlok(); if (cur === 'duif' && D3) D3.render(t);
-  if (cur === 'vloer') drawVloer(t); if (cur === 'dans') tickDans(t); if (cur === 'disco') tickDisco(t); if (cur === 'champ') tickChamp(dt); if (cur === 'open') drawOpen(t); if (cur === 'pad') tickPad(t); if (cur === 'bal') drawBal(t);
+  if (cur === 'vloer') drawVloer(t); if (cur === 'dans') tickDans(t); if (cur === 'disco') tickDisco(t); if (cur === 'champ') tickChamp(dt); if (cur === 'open') drawOpen(t); if (cur === 'pad') tickPad(t); if (cur === 'bal') drawBal(t, 'bal'); if (cur === 'lp') drawBal(t, 'lp');
   drawFw(dt);
   requestAnimationFrame(loop);
 }
 
 // --- bediening ---
 function toast(m){ const e = $('#toast'); e.textContent = m; e.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.opacity = 0, 1800); }
-const KEYS = {'1':'aftel','2':'vuurwerk','3':'achter','4':'duif','5':'kleuter','6':'vloer','7':'dans','8':'disco','9':'champ','o':'open','s':'pad','m':'mq','l':'logo','b':'bal'};
+const KEYS = {'1':'aftel','2':'vuurwerk','3':'achter','4':'duif','5':'kleuter','6':'vloer','7':'dans','8':'disco','9':'champ','o':'open','s':'pad','m':'mq','l':'logo','b':'bal','p':'lp'};
 const DEMO = [-10*60000 - 5000, -30000, -12000, 0];   // t.o.v. middernacht
 let di = 0;
 addEventListener('keydown', e => {
