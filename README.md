@@ -26,4 +26,4 @@ Nieuw feestje? Maak een nieuwe map met een `index.html` en zet een link op de st
 - `1` Afteller · `2` Vuurwerk · `3` Wie laten we achter · `4` Waar zit de duif · `5` Kleuter-ranking
 - `6` Dansvloer met DJ · `7` Dansgroep · `8` Disco-duif · `9` Champagne · `O` Openluchtfeestje · `S` Reggae-schildpad · `M` Lichtkrant · `L` Logo · `B` Spiegelbal · `P` Plaat · `X` Samen dansen
 - `D` test-tijden (23:50 · 23:59:30 · 23:59:50 · 00:00) · `0` echte tijd
-- Laatste 10 min: alleen de afteller. Laatste minuut: grote seconden. Om 00:00: 20 min feest-scherm, daarna "2027 is al … oud".
+- Laatste 10 min: alleen de afteller. Laatste minuut: grote seconden. Om 00:00: 20 min feest-scherm, daarna geen tijd meer in beeld.

@@ -4956,7 +4956,8 @@ function nextScene(){
   if (ph === 'last10') return 'aftel';
   if (ph === 'final') return 'final';
   ri = (ri + 1) % ROT.length; let n = ROT[ri];
-  if (n === 'aftel') n = ph === 'party' ? 'boem' : ph === 'after' ? 'sinds' : 'aftel';
+  if (ph === 'after') while (n === 'aftel'){ ri = (ri + 1) % ROT.length; n = ROT[ri]; }   // na het feest-scherm: geen tijd meer
+  if (n === 'aftel' && ph === 'party') n = 'boem';
   return n;
 }
 function schedule(){
@@ -5588,7 +5589,7 @@ addEventListener('keydown', e => {
   else if (k === 'escape'){ $('#help').style.display = 'none'; }
 });
 $('#start').addEventListener('click', () => { $('#start').style.display = 'none'; document.documentElement.requestFullscreen?.().catch(()=>{}); });
-show(phaseNow() === 'after' ? 'sinds' : 'aftel'); schedule();
+show(phaseNow() === 'after' ? 'vloer' : 'aftel'); schedule();
 requestAnimationFrame(loop);
 </script>
 </body>
