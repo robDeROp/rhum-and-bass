@@ -198,6 +198,10 @@ canvas.fx{position:absolute;inset:0;width:1920px;height:1080px}
 #mini small{font-family:Fredoka;font-weight:600;font-size:26px;letter-spacing:4px;color:var(--cream);opacity:.8}
 #mini b{font-family:Chewy;font-weight:400;font-size:64px;color:var(--gold);font-variant-numeric:tabular-nums}
 #mini.hide{opacity:0;transform:translateY(30px)}
+/* ---------- SAMEN ---------- */
+#samen-t{position:absolute;left:80px;top:60px;width:1000px;height:1000px}
+#samen-d{position:absolute;left:960px;top:110px;width:900px;height:900px}
+#s-samen .dbal{left:50%}
 /* start + help */
 #start{position:absolute;inset:0;z-index:60;background:rgba(5,8,18,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;cursor:pointer;text-align:center}
 #start h2{font-size:150px;color:var(--gold)}
@@ -421,6 +425,14 @@ canvas.fx{position:absolute;inset:0;width:1920px;height:1080px}
   <section class="scene" id="s-bal"><canvas id="cv-bal" width="1920" height="1080"></canvas></section>
   <section class="scene" id="s-lp"><canvas id="cv-lp" width="1920" height="1080"></canvas></section>
 
+  <section class="scene" id="s-samen">
+    <div class="beamc" id="sb1" style="left:30%"></div><div class="beamc" id="sb2" style="left:70%;background:linear-gradient(rgba(79,195,201,.35),transparent 80%)"></div>
+    <div class="beamc" id="sb3" style="background:linear-gradient(rgba(255,216,74,.3),transparent 80%)"></div>
+    <div class="dbal"></div>
+    <canvas id="samen-t" width="1000" height="1000"></canvas>
+    <canvas id="samen-d" width="900" height="900"></canvas>
+  </section>
+
   <section class="scene" id="s-open"><canvas id="cv-open" width="1920" height="1080"></canvas></section>
 
   <div id="mini" class="hide"><small>NOG</small><b id="mini-v">2U</b><small>TOT <span class="yr">2027</span></small></div>
@@ -429,7 +441,7 @@ canvas.fx{position:absolute;inset:0;width:1920px;height:1080px}
   <div id="start"><h2 class="sh">NIEUWJAAR</h2><p>KLIK OM TE STARTEN IN FULLSCREEN</p><small>H = SNELTOETSEN</small></div>
   <div id="help">
     <b>Spatie</b> pauze · <b>← →</b> vorige / volgende<br>
-    <b>1</b> afteller · <b>2</b> vuurwerk · <b>3</b> achterlaten · <b>4</b> duif · <b>5</b> kleuters<br><b>6</b> dansvloer · <b>7</b> dansgroep · <b>8</b> disco-duif · <b>9</b> champagne · <b>O</b> openlucht · <b>S</b> reggae-schildpad<br><b>M</b> lichtkrant · <b>L</b> logo · <b>B</b> spiegelbal · <b>P</b> plaat<br>
+    <b>1</b> afteller · <b>2</b> vuurwerk · <b>3</b> achterlaten · <b>4</b> duif · <b>5</b> kleuters<br><b>6</b> dansvloer · <b>7</b> dansgroep · <b>8</b> disco-duif · <b>9</b> champagne · <b>O</b> openlucht · <b>S</b> reggae-schildpad<br><b>M</b> lichtkrant · <b>L</b> logo · <b>B</b> spiegelbal · <b>P</b> plaat · <b>X</b> samen dansen<br>
     <b>D</b> test-tijden (23:50 · 23:59:30 · 23:59:50 · 00:00) · <b>0</b> echte tijd<br>
     <b>F</b> fullscreen · <b>H</b> deze hulp
   </div>
@@ -4918,17 +4930,17 @@ let beat = 0, lastKick = 0;
 const period = 60000 / BPM;
 
 // --- scènes ---
-const OTHER = ['aftel','vloer','mq','champ','bal','logo','dans','open','achter','aftel','lp','vuurwerk','mq','vloer','champ','duif','aftel','dans','bal','open','lp','vuurwerk','logo','kleuter'];
-const ROT = OTHER.reduce((a, o, i) => a.concat(i % 2 ? ['disco', o] : ['pad', o]), []);
-const DUR = {mq:24, logo:22, bal:28, lp:28, pad:26, vloer:35, dans:34, disco:26, champ:32, open:35, aftel:30, vuurwerk:22, achter:34, duif:32, kleuter:24, namen:26, sinds:25, boem:60};
+const ROT = ['aftel','vloer','pad','mq','champ','disco','bal','logo','samen','dans','open','achter','aftel','pad','lp','vuurwerk','mq','vloer','disco','champ','duif','aftel','dans','bal','samen','open','lp','vuurwerk','logo','kleuter'];
+const DUR = {samen:30, mq:24, logo:22, bal:28, lp:28, pad:26, vloer:35, dans:34, disco:26, champ:32, open:35, aftel:30, vuurwerk:22, achter:34, duif:32, kleuter:24, namen:26, sinds:25, boem:60};
 let cur = null, ri = -1, timer = null, paused = false, manual = false;
 function show(name){
   if (name === 'vuurwerk') name = '_fw';
   document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
   cur = name;
   if (name === 'champ') runChamp();
-  if (name === 'pad' && TUR) TUR.move = padMv++ % 4;
-  if (name === 'disco' && D3P) D3P.move = discoMv++ % 4;
+  if (name === 'samen' && TUR2){ const m = samenN++ % 2; TUR2.move = m ? 1 : 0; D3S.move = m ? 2 : 0; }
+  if (name === 'pad' && TUR) TUR.move = [0, 2][padMv++ % 2];
+  if (name === 'disco' && D3P) D3P.move = [0, 1][discoMv++ % 2];
   if (name === 'achter') runAchter(); if (name === 'duif') runDuif(); if (name === 'kleuter') runKleuter();
 }
 function phaseNow(){
@@ -5108,7 +5120,7 @@ function initDuif3D(sel = '#duif3d', party = false){
         } else if (mv === 2){     // pirouette met sprongetjes
           root.rotation.y = tt * Math.PI / 4; root.position.y = Math.abs(Math.sin(tt * Math.PI / 2)) * .5;
         } else if (mv === 3){     // moonwalk heen en weer
-          root.position.x = Math.sin(tt * Math.PI / 8) * 1.6; root.rotation.y = Math.cos(tt * Math.PI / 8) > 0 ? -1.2 : 1.2;
+          root.position.x = Math.sin(tt * Math.PI / 8) * .6; root.rotation.y = Math.cos(tt * Math.PI / 8) > 0 ? -1.2 : 1.2;
           legs.forEach(([l, sx]) => l.rotation.x = Math.sin(tt * Math.PI * 2 + (sx > 0 ? Math.PI : 0)) * .5);
         }
         const sw = .5 + .5*Math.sin(t / period * Math.PI / 2); pl[0].intensity = 10 + 30*sw; pl[1].intensity = 10 + 30*(1 - sw);
@@ -5238,9 +5250,9 @@ function tickDisco(t){
   ['#bm1','#bm2','#bm3'].forEach((id, i) => $(id).style.transform = `rotate(${Math.sin(t*.0008 + i*2.1) * 38}deg)`);
 }
 // --- reggae-schildpad (3D) ---
-function initTurtle3D(){
+function initTurtle3D(sel = '#turtle3d'){
   if (!window.THREE) return null;
-  const T = THREE, cv = $('#turtle3d');
+  const T = THREE, cv = $(sel);
   const r = new T.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); r.setPixelRatio(1); r.setSize(cv.width, cv.height, false);
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, cv.width/cv.height, .1, 100); cam.position.set(0, 3.4, 13); cam.lookAt(0, 1.8, 0);
   const g = new T.DataTexture(new Uint8Array([80,80,80,255, 170,170,170,255, 255,255,255,255]), 3, 1); g.minFilter = g.magFilter = T.NearestFilter; g.needsUpdate = true;
@@ -5330,8 +5342,15 @@ function initTurtle3D(){
 }
 let TUR = null, padMv = 0;
 function tickPad(t){
-  if (!TUR){ TUR = initTurtle3D(); if (TUR) TUR.move = padMv++ % 4; } if (TUR) TUR.render(t);
+  if (!TUR){ TUR = initTurtle3D(); if (TUR) TUR.move = [0, 2][padMv++ % 2]; } if (TUR) TUR.render(t);
   ['#rb1','#rb2','#rb3'].forEach((id, i) => $(id).style.transform = `rotate(${Math.sin(t*.0006 + i*2) * 18 + (i - 1) * 12}deg)`);
+}
+// --- samen dansen ---
+let TUR2 = null, D3S = null, samenN = 0;
+function tickSamen(t){
+  if (!TUR2){ TUR2 = initTurtle3D('#samen-t'); D3S = initDuif3D('#samen-d', true); }
+  if (TUR2) TUR2.render(t); if (D3S) D3S.render(t);
+  ['#sb1','#sb2','#sb3'].forEach((id, i) => $(id).style.transform = `rotate(${Math.sin(t*.0007 + i*2.1) * 35}deg)`);
 }
 // --- lichtkrant ---
 (function(){
@@ -5545,14 +5564,14 @@ function loop(t){
   if (t - lastKick >= period){ lastKick = t - ((t - lastKick) % period); beat = PULSE; }
   beat *= Math.exp(-dt/220); root.style.setProperty('--beat', beat.toFixed(3));
   watchPhase(); updAftel(t); drawBg(t); if (cur === 'aftel') updKlok(); if (cur === 'duif' && D3) D3.render(t);
-  if (cur === 'vloer') drawVloer(t); if (cur === 'dans') tickDans(t); if (cur === 'disco') tickDisco(t); if (cur === 'champ') tickChamp(dt); if (cur === 'open') drawOpen(t); if (cur === 'pad') tickPad(t); if (cur === 'bal') drawBal(t, 'bal'); if (cur === 'lp') drawBal(t, 'lp');
+  if (cur === 'vloer') drawVloer(t); if (cur === 'dans') tickDans(t); if (cur === 'disco') tickDisco(t); if (cur === 'champ') tickChamp(dt); if (cur === 'open') drawOpen(t); if (cur === 'pad') tickPad(t); if (cur === 'samen') tickSamen(t); if (cur === 'bal') drawBal(t, 'bal'); if (cur === 'lp') drawBal(t, 'lp');
   drawFw(dt);
   requestAnimationFrame(loop);
 }
 
 // --- bediening ---
 function toast(m){ const e = $('#toast'); e.textContent = m; e.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.opacity = 0, 1800); }
-const KEYS = {'1':'aftel','2':'vuurwerk','3':'achter','4':'duif','5':'kleuter','6':'vloer','7':'dans','8':'disco','9':'champ','o':'open','s':'pad','m':'mq','l':'logo','b':'bal','p':'lp'};
+const KEYS = {'1':'aftel','2':'vuurwerk','3':'achter','4':'duif','5':'kleuter','6':'vloer','7':'dans','8':'disco','9':'champ','o':'open','s':'pad','m':'mq','l':'logo','b':'bal','p':'lp','x':'samen'};
 const DEMO = [-10*60000 - 5000, -30000, -12000, 0];   // t.o.v. middernacht
 let di = 0;
 addEventListener('keydown', e => {
